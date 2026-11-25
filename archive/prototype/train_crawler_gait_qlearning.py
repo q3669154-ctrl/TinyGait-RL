@@ -1,0 +1,213 @@
+"""Four-phase gait exploration for ESP32 two-servo crawler.
+
+Install: pip install pyserial
+Firmware commands: reset, home, act 0..3, distance, off
+ACT replies: OK ACT <action> <upper> <lower>; firmware ACT step = 50 us.
+
+This is a one-state, episodic tabular Q-learning baseline (gamma=0):
+each action is one complete gait with a candidate amplitude/timing.
+Direction signs must be established manually, never guessed.
+"""
+import argparse
+import csv
+import math
+import random
+import re
+import time
+from pathlib import Path
+
+import serial
+
+HOME = (1600, 1600)
+LOW, HIGH = 1400, 1800  # Only use after checking both joints' safe range.
+FIRMWARE_STEP = 50
+ALPHA = 0.25
+EPSILON_START = 0.8
+EPSILON_END = 0.1
+DEADBAND_CM = 0.5  # Must be calibrated using repeated full-gait stationary controls.
+MAX_ABS_DELTA_CM = 15.0
+MOVE_DELAY_S = 0.18
+SETTLE_S = 1.2
+# (upper swing amplitude, lower lift/plant amplitude, pause per phase)
+GAITS = [(100, 100, 0.25), (150, 100, 0.25),
+         (200, 100, 0.25), (100, 150, 0.35),
+         (150, 150, 0.35), (200, 150, 0.35)]
+ACT_REPLY = re.compile(r'^OK ACT ([0-3]) (-?\d+) (-?\d+)$')
+
+
+def exchange(ser, cmd, timeout=8.0):
+    ser.reset_input_buffer()
+    ser.write((cmd + '\n').encode('ascii'))
+    ser.flush()
+    end = time.monotonic() + timeout
+    while time.monotonic() < end:
+        line = ser.readline().decode('ascii', 'replace').strip()
+        if not line:
+            continue
+        print('ESP>', line)
+        if line.startswith('ERR '):
+            raise RuntimeError(f'{cmd}: {line}')
+        if line.startswith(('OK ', 'DIST ', 'POSE ', 'STATUS ')):
+            return line
+    raise TimeoutError(f'No response for {cmd!r}')
+
+
+def ok(ser, cmd):
+    line = exchange(ser, cmd)
+    if not line.startswith('OK '):
+        raise RuntimeError(f'Expected OK for {cmd!r}, got {line!r}')
+    return line
+
+
+def distance(ser):
+    line = exchange(ser, 'distance')
+    parts = line.split()
+    if len(parts) != 2 or parts[0] != 'DIST':
+        raise RuntimeError(f'Unexpected distance response: {line!r}')
+    d = float(parts[1])
+    if not math.isfinite(d) or d <= 0:
+        raise RuntimeError(f'Invalid distance: {d}')
+    return d
+
+
+def checked_step(ser, pose, action):
+    u, l = pose
+    changes = ((FIRMWARE_STEP, 0), (-FIRMWARE_STEP, 0),
+               (0, FIRMWARE_STEP), (0, -FIRMWARE_STEP))
+    du, dl = changes[action]
+    expected = (u + du, l + dl)
+    if not all(LOW <= x <= HIGH for x in expected):
+        raise ValueError(f'Unsafe target {expected}; stopping')
+    reply = ok(ser, f'act {action}')
+    match = ACT_REPLY.fullmatch(reply)
+    if not match:
+        raise RuntimeError(f'Cannot verify ACT reply: {reply!r}')
+    got_action, got_u, got_l = map(int, match.groups())
+    if (got_action, got_u, got_l) != (action, *expected):
+        raise RuntimeError(f'Firmware mismatch: expected {expected}, got {(got_u, got_l)}')
+    time.sleep(MOVE_DELAY_S)
+    return expected
+
+
+def go_to(ser, pose, target):
+    if not all(LOW <= x <= HIGH for x in target):
+        raise ValueError(f'Target outside calibrated range: {target}')
+    for axis in (0, 1):
+        if (target[axis] - pose[axis]) % FIRMWARE_STEP:
+            raise ValueError(f'Target not on 50us firmware grid: {target}')
+        while pose[axis] != target[axis]:
+            increasing = target[axis] > pose[axis]
+            action = (0 if increasing else 1) if axis == 0 else (2 if increasing else 3)
+            pose = checked_step(ser, pose, action)
+    return pose
+
+
+def gait(ser, upper_sign, lift_sign, upper_amp, lower_amp, dwell):
+    """Lift -> swing forward -> plant -> push backward -> lift -> recover.
+
+    Assumes lower=HOME+lift_sign*amp is lifted and lower=HOME-lift_sign*amp
+    is planted. Assumes upper=HOME+upper_sign*amp is forward and
+    upper=HOME-upper_sign*amp is backward. User must verify both directions.
+    """
+    lift = HOME[1] + lift_sign * lower_amp
+    plant = HOME[1] - lift_sign * lower_amp
+    forward = HOME[0] + upper_sign * upper_amp
+    backward = HOME[0] - upper_sign * upper_amp
+    stages = [
+        ('LIFT', (HOME[0], lift)),
+        ('SWING_FORWARD', (forward, lift)),
+        ('PLANT', (forward, plant)),
+        ('PUSH_BACK', (backward, plant)),
+        ('LIFT_AGAIN', (backward, lift)),
+        ('RECOVER', (HOME[0], lift)),
+        ('HOME', HOME),
+    ]
+    pose = HOME
+    for name, target in stages:
+        print(f'  {name}: {target}')
+        pose = go_to(ser, pose, target)
+        time.sleep(dwell)
+    return pose
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--port', required=True)
+    parser.add_argument('--mode', choices=('diagnostic', 'train'), default='diagnostic')
+    parser.add_argument('--episodes', type=int, default=2)
+    parser.add_argument('--cycles', type=int, default=1, help='gait cycles per episode (1..3)')
+    parser.add_argument('--upper-forward-sign', type=int, choices=(-1, 1), required=True,
+                        help='+1 if upper increase moves foot forward, else -1')
+    parser.add_argument('--lower-lift-sign', type=int, choices=(-1, 1), required=True,
+                        help='+1 if lower increase lifts foot, else -1')
+    parser.add_argument('--safe-range-confirmed', action='store_true')
+    parser.add_argument('--csv', default='crawler_gait_qlearning_log.csv')
+    args = parser.parse_args()
+    if not args.safe_range_confirmed:
+        parser.error('Manually verify both servo joints across 1400..1800 first')
+    if not 1 <= args.episodes <= 1000 or not 1 <= args.cycles <= 3:
+        parser.error('episodes must be 1..1000 and cycles 1..3')
+    random.seed()
+    q = [0.0] * len(GAITS)
+    print('CAUTION: Keep robot supervised. Disconnect servo power if it stalls.')
+    print('A serial OK reply confirms a commanded target, NOT physical movement.')
+    print('Direction signs:', args.upper_forward_sign, args.lower_lift_sign)
+    with serial.Serial(args.port, 115200, timeout=0.3, write_timeout=2) as ser:
+        time.sleep(2.0)
+        try:
+            ok(ser, 'reset')
+            ok(ser, 'home')
+            time.sleep(SETTLE_S)
+            if args.mode == 'diagnostic':
+                print('Diagnostic: one conservative 100us gait; visually verify lift/plant/push.')
+                gait(ser, args.upper_forward_sign, args.lower_lift_sign, *GAITS[0])
+                print('Diagnostic complete. Do not train unless phases move as intended.')
+                return
+            with Path(args.csv).open('w', newline='', encoding='utf-8') as f:
+                writer = csv.writer(f)
+                writer.writerow(['episode', 'gait_id', 'upper_amp_us', 'lower_amp_us',
+                                 'dwell_s', 'cycles', 'before_cm', 'after_cm',
+                                 'delta_cm', 'reward', 'epsilon', 'q_after', 'status'])
+                for ep in range(args.episodes):
+                    eps = EPSILON_END + (EPSILON_START - EPSILON_END) * (1 - ep / max(1, args.episodes-1))
+                    if random.random() < eps:
+                        action = random.randrange(len(GAITS))
+                    else:
+                        best = max(q)
+                        action = random.choice([i for i, v in enumerate(q) if v == best])
+                    params = GAITS[action]
+                    ok(ser, 'home')
+                    time.sleep(SETTLE_S)
+                    before = distance(ser)
+                    print(f'EP {ep+1}/{args.episodes}: gait={action}, params={params}, epsilon={eps:.2f}')
+                    for _ in range(args.cycles):
+                        gait(ser, args.upper_forward_sign, args.lower_lift_sign, *params)
+                    time.sleep(SETTLE_S)
+                    after = distance(ser)
+                    delta = before - after
+                    status = 'accepted'
+                    reward = 0
+                    if abs(delta) > MAX_ABS_DELTA_CM:
+                        status = 'rejected_outlier'
+                    else:
+                        reward = 1 if delta > DEADBAND_CM else (-1 if delta < -DEADBAND_CM else 0)
+                        # One-state episodic tabular Q-learning: terminal next state => gamma*0.
+                        q[action] += ALPHA * (reward - q[action])
+                    writer.writerow([ep+1, action, params[0], params[1], params[2],
+                                     args.cycles, round(before, 3), round(after, 3),
+                                     round(delta, 3), reward, round(eps, 3),
+                                     round(q[action], 6), status])
+                    f.flush()
+                    print(f'  delta={delta:+.3f}cm reward={reward:+d} status={status}; Q={q}')
+                print('Saved:', Path(args.csv).resolve())
+        except KeyboardInterrupt:
+            print('Interrupted. Stopping motion.')
+        finally:
+            try:
+                exchange(ser, 'off', timeout=2.0)
+            except Exception as exc:
+                print('Could not confirm OFF:', exc, 'Disconnect servo power manually.')
+
+
+if __name__ == '__main__':
+    main()

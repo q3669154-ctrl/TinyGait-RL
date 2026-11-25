@@ -1,0 +1,6 @@
+episode,gait_id,lower_amp_us,upper_amp_us,dwell_s,cycles,before_cm,after_cm,delta_cm,reward,epsilon,q_after,status
+1,0,150,150,0.3,1,201.049,201.307,-0.258,0,0.8,0.0,accepted
+2,2,250,150,0.4,1,201.341,201.821,-0.48,0,0.625,0.0,accepted
+3,3,150,250,0.4,1,201.821,201.873,-0.052,0,0.45,0.0,accepted
+4,4,250,250,0.45,1,201.89,201.924,-0.034,0,0.275,0.0,accepted
+5,0,150,150,0.3,1,201.547,201.547,0.0,0,0.1,0.0,accepted

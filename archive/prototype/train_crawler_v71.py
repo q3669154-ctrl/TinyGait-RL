@@ -1,0 +1,197 @@
+"""V7.1 multi-amplitude autonomous tabular gait exploration; V6 fixed TCP firmware."""
+import argparse
+import csv
+import math
+import random
+import re
+import time
+from pathlib import Path
+
+import socket
+import statistics
+
+
+class TcpSerial:
+    """Minimal line-oriented TCP transport compatible with the existing V5 exchange()."""
+    def __init__(self, host, port, timeout=0.3):
+        try:
+            self.sock = socket.create_connection((host, port), timeout=8)
+        except OSError as exc:
+            raise ConnectionError(
+                f"無法連線 ESP32 {host}:{port}：{exc}\n"
+                "請確認 ESP32 序列監控顯示的實際 IP、Wi-Fi 已連線，"
+                "並在 PowerShell 執行 Test-NetConnection <IP> -Port 8765。"
+            ) from exc
+        self.sock.settimeout(timeout)
+        self.buf=bytearray()
+    def __enter__(self): return self
+    def __exit__(self,*exc): self.sock.close()
+    def reset_input_buffer(self):
+        # Do NOT discard partial TCP data: unlike serial, TCP is a stream.
+        pass
+    def write(self,data): self.sock.sendall(data)
+    def flush(self): pass
+    def readline(self):
+        while b'\n' not in self.buf:
+            try:
+                chunk=self.sock.recv(512)
+            except socket.timeout:
+                return b''
+            if not chunk: raise ConnectionError('ESP32 TCP connection closed')
+            self.buf.extend(chunk)
+            if len(self.buf)>4096: raise RuntimeError('TCP reply too long')
+        end=self.buf.index(10)+1
+        line=bytes(self.buf[:end]);del self.buf[:end]
+        return line
+
+HOME = (1600, 1600)
+LOW, HIGH = 1350, 1850  # Requires physical verification of BOTH joints at both endpoints.
+ACTIONS = ((0,100),(0,-100),(1,100),(1,-100),(0,200),(0,-200),(1,200),(1,-200))
+
+def legal(p):
+    return [i for i,(axis,delta) in enumerate(ACTIONS) if LOW <= p[axis]+delta <= HIGH]
+ALPHA = 0.25
+EPSILON_START = 0.8
+EPSILON_END = 0.1
+DEADBAND_CM = 0.5  # Must be calibrated using repeated full-gait stationary controls.
+MAX_ABS_DELTA_CM = 15.0
+MOVE_DELAY_S = 0.18
+SETTLE_S = 1.2
+# (lower swing amplitude, upper lift/plant amplitude, pause per phase)
+GAITS = [(150, 150, 0.30), (200, 200, 0.35),
+         (250, 150, 0.40), (150, 250, 0.40), (250, 250, 0.45)]
+ACT_REPLY = re.compile(r'^OK ACT ([0-3]) (-?\d+) (-?\d+)$')
+
+
+def exchange(ser, cmd, timeout=8.0):
+    ser.reset_input_buffer()
+    ser.write((cmd + '\n').encode('ascii'))
+    ser.flush()
+    end = time.monotonic() + timeout
+    while time.monotonic() < end:
+        line = ser.readline().decode('ascii', 'replace').strip()
+        if not line:
+            continue
+        print('ESP>', line)
+        if line.startswith('ERR '):
+            raise RuntimeError(f'{cmd}: {line}')
+        if line.startswith(('OK ', 'DIST ', 'POSE ', 'STATUS ')):
+            return line
+    raise TimeoutError(f'No response for {cmd!r}')
+
+
+def ok(ser, cmd):
+    line = exchange(ser, cmd)
+    if not line.startswith('OK '):
+        raise RuntimeError(f'Expected OK for {cmd!r}, got {line!r}')
+    return line
+
+
+def distance(ser, attempts=5, valid_target=3, retry_delay=0.25):
+    """Take median of up to three valid firmware-filtered readings.
+
+    Invalid readings never produce a negative reward.
+    """
+    readings = []
+    for attempt in range(1, attempts + 1):
+        try:
+            line = exchange(ser, 'distance')
+            parts = line.split()
+            if len(parts) != 2 or parts[0] != 'DIST':
+                raise ValueError(f'Unexpected distance response: {line!r}')
+            d = float(parts[1])
+            if not math.isfinite(d) or not 5 <= d <= 250:
+                raise ValueError(f'Invalid distance: {d}')
+            readings.append(d)
+            if len(readings) >= valid_target:
+                return statistics.median(readings)
+        except (RuntimeError, TimeoutError, ValueError) as exc:
+            print(f'Distance attempt {attempt}/{attempts} failed: {exc}')
+        if attempt < attempts:
+            time.sleep(retry_delay)
+    print(f'Only {len(readings)}/{valid_target} valid distance samples')
+    return None
+
+
+def checked_step(ser, pose, action):
+    axis, delta = ACTIONS[action]
+    target = list(pose)
+    target[axis] += delta
+    expected = tuple(target)
+    if not all(LOW <= x <= HIGH for x in expected):
+        raise ValueError(f'Unsafe target {expected}; stopping')
+    joint = ('upper', 'lower')[axis]
+    reply = ok(ser, f'{joint} {expected[axis]}')
+    if reply != f'OK {joint.upper()}':
+        raise RuntimeError(f'Unexpected movement reply: {reply!r}')
+    actual = exchange(ser, 'pose')
+    if actual != f'POSE {expected[0]} {expected[1]}':
+        raise RuntimeError(f'Commanded pose mismatch: {actual!r}')
+    time.sleep(MOVE_DELAY_S)
+    return expected
+
+
+
+import json
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--host',required=True)
+    parser.add_argument('--tcp-port',type=int,default=8765)
+    parser.add_argument('--mode',choices=['connect','train','test','diagnostic'],default='connect')
+    parser.add_argument('--episodes',type=int,default=2)
+    parser.add_argument('--steps',type=int,default=50)
+    parser.add_argument('--safe-range-confirmed',action='store_true')
+    parser.add_argument('--qtable',default='crawler_v71_q.json')
+    parser.add_argument('--csv',default='crawler_v71.csv')
+    parser.add_argument('--resume',action='store_true')
+    a=parser.parse_args()
+    if a.mode!='connect' and not a.safe_range_confirmed: parser.error('Verify all joint combinations safely first')
+    if not 1<=a.episodes<=1000 or not 1<=a.steps<=1000: parser.error('Invalid episode/step count')
+    q=[[0.0]*8 for _ in range(121)]
+    path=Path(a.qtable)
+    if a.resume or a.mode=='test':
+        q=json.loads(path.read_text())
+        if len(q)!=121 or any(len(r)!=8 or not all(math.isfinite(v) for v in r) for r in q): raise ValueError('Invalid Q table')
+    def idx(p): return ((p[0]-LOW)//50)*11+(p[1]-LOW)//50
+    def save():
+        if a.mode=='train':
+            tmp=path.with_suffix(path.suffix+'.tmp'); tmp.write_text(json.dumps(q)); tmp.replace(path)
+    with TcpSerial(a.host,a.tcp_port) as ser:
+        if a.mode=='connect':
+            print(exchange(ser,'status')); return
+        try:
+            ok(ser,'reset'); ok(ser,'home'); time.sleep(0.5)
+            pose=HOME
+            if a.mode=='diagnostic':
+                for action in (0,1,2,3,4,5,6,7):
+                    print(f'Diagnostic action {action}: {ACTIONS[action]}')
+                    pose=checked_step(ser,pose,action)
+                    time.sleep(0.7)
+                return
+            with open(a.csv,'w',newline='',encoding='utf-8') as f:
+                w=csv.writer(f); w.writerow(['episode','step','upper','lower','action','next_upper','next_lower','before_cm','after_cm','reward','epsilon','status'])
+                for ep in range(a.episodes):
+                    eps=0 if a.mode=='test' else max(0.1, 1.0 - 0.9*ep/19)
+                    total=0; valid=0
+                    for step in range(a.steps):
+                        before=distance(ser,attempts=3,valid_target=3)
+                        if before is None or before<15: raise RuntimeError('Invalid distance or target too close; stopping')
+                        choices=legal(pose); row=q[idx(pose)]
+                        act=random.choice(choices) if random.random()<eps else random.choice([i for i in choices if row[i]==max(row[j] for j in choices)])
+                        nxt=checked_step(ser,pose,act); time.sleep(0.5)
+                        after=distance(ser,attempts=3,valid_target=3)
+                        reward=None; status='invalid'
+                        if after is not None and abs(before-after)<=15:
+                            delta=before-after; reward=(delta if abs(delta)>=0.5 else 0)-0.02
+                            if a.mode=='train': row[act]+=0.1*(reward+(0 if after<15 else 0.95*max(q[idx(nxt)][j] for j in legal(nxt)))-row[act])
+                            total+=reward; valid+=1; status='ok'
+                        w.writerow([ep+1,step+1,*pose,act,*nxt,before,after,reward,eps,status]); f.flush()
+                        pose=nxt
+                        if after is None or after<15: raise RuntimeError('Invalid distance or target too close; stopping')
+                    save(); print(f'Episode {ep+1}: reward={total:.3f}, valid={valid}/{a.steps}, epsilon={eps:.3f}')
+        finally:
+            try: ok(ser,'off')
+            finally: save()
+
+if __name__=='__main__': main()

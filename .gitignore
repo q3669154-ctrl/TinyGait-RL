@@ -1,0 +1,41 @@
+# Local training and evaluation output
+/runs/
+*.tmp
+*.log
+*.bak
+*.swp
+*.prof
+*.zip
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.bin
+*.pt
+*.pth
+*.npy
+*.npz
+
+# Private settings and credentials
+.env
+.env.*
+*.local.json
+*.local.toml
+*.local.yaml
+secrets/
+credentials/
+credentials.*
+*.pem
+*.key
+*.pfx
+
+# Environments, caches and editor settings
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
