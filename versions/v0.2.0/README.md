@@ -1,8 +1,8 @@
-# v0.2.0 延長探索（開發中）
+# v0.2.0 延長探索
 
 原內部 V7.6，使用獨立 Checkpoint，要求版本欄位為 `7.6`，並含 `visits`、`updates` 和 `decay_steps`。v0.1.0 的存檔無法用於本版。載入或續跑前確認 CSV 與 Checkpoint 來自同一次訓練。
 
-下列實機範例在專案根目錄以 PowerShell 執行，先將環境變數 `TINYGAIT_HOST` 設為實機位址。操作前請完成[安全確認](../../README.md#實機安全)。來源未提供目前的執行資料，若實機已有進行中的 EXP004，先確認其原有資料和參數。
+下列實機範例在專案根目錄以 PowerShell 執行，先將環境變數 `TINYGAIT_HOST` 設為實機位址。操作前請完成[安全確認](../../README.md#實機安全)。EXP004 已完成並封存。以下訓練範例適用於新的獨立執行。若要測試已學得的策略，請參考 [EXP005 純策略測試](../../experiments/v0.2.0/EXP005_greedy_test/README.md)。
 
 ```powershell
 python ./versions/v0.2.0/train.py --host $env:TINYGAIT_HOST --mode train --episodes 20 --steps 100 --decay-steps 8000 --safe-range-confirmed --fresh
