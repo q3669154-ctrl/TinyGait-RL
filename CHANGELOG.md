@@ -1,10 +1,10 @@
 # 版本紀錄
 
-## v0.2.0（原 V7.6）
+## v0.2.0（原 V7.6，本階段研究完成）
 
 與 v0.1.0 相比，探索率改為按累計步數線性衰減，預設在 8,000 步降至 0.1。採用獨立的 7.6 Checkpoint 格式，記錄動作造訪及有效更新次數，並在 CSV 加入累計步數、探索標記與閉合循環診斷。EXP004 專用程式按 Checkpoint 的步數接續輪內未完成的步驟。
 
-[EXP004](experiments/v0.2.0/EXP004_extended_exploration/REPORT.md) 已完成 10,000 步並封存資料。[EXP005](experiments/v0.2.0/EXP005_greedy_test/README.md) 的純策略測試待執行。
+[EXP004](experiments/v0.2.0/EXP004_extended_exploration/REPORT.md) 已完成 10,000 步並封存資料。[EXP005](experiments/v0.2.0/EXP005_greedy_test/REPORT.md) 已完成一輪 100 步的純策略測試，並封存原始 CSV。測試觀察到三步循環，持續向前爬行及雙軸協同仍待驗證。
 
 ## v0.1.0（原 V7.5）
 

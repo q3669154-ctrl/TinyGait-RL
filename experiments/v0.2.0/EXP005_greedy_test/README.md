@@ -1,6 +1,6 @@
 # EXP005 純策略測試
 
-待執行。用 EXP004 的 10,000 步 Checkpoint 測試最終策略。v0.2.0 的 `--mode test` 設定探索率為 0，且不更新或寫回 Q-Table。最佳 Q 值平手時仍會隨機選擇。
+已完成一輪 100 步測試。結果見 [EXP005 報告](REPORT.md)和[封存 CSV](evaluation.csv)。以下指令可用 EXP004 的 10,000 步 Checkpoint 重跑測試。v0.2.0 的 `--mode test` 設定探索率為 0，且不更新或寫回 Q-Table。最佳 Q 值平手時仍會隨機選擇。
 
 ## 執行前
 
