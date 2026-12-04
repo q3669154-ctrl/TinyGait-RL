@@ -1,6 +1,6 @@
 # EXP007 純策略測試
 
-待實機執行。每輪使用 EXP006 的最終 Checkpoint，執行 100 步。測試模式將探索率設為 0，只在最高 Q 值並列時隨機挑選。程式只讀取 Checkpoint，測試時不更新 Q 值。
+已完成一輪並封存。[EXP007 報告](REPORT.md)每輪使用 EXP006 的最終 Checkpoint，執行 100 步。測試模式將探索率設為 0，只在最高 Q 值並列時隨機挑選。程式只讀取 Checkpoint，測試時不更新 Q 值。
 
 ## PowerShell 啟動指令
 

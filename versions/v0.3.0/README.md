@@ -1,6 +1,6 @@
 # v0.3.0 動作空間最佳化
 
-EXP006 想確認移除小幅度動作後，機器人是否能更有效地往前爬。10,000 步實機訓練已完成並封存。正式純策略試次可使用 EXP007 指令，讀取封存 Checkpoint 並另存 CSV 與計時資料。[EXP006 結果](../../experiments/v0.3.0/EXP006_action_space_optimization/REPORT.md) · [EXP007 指令](../../experiments/v0.3.0/EXP007_greedy_test/README.md)
+EXP006 想確認移除小幅度動作後，機器人是否能更有效地往前爬。10,000 步實機訓練已完成並封存。EXP007 已完成一輪 100 步並封存，v0.3.0 本階段研究完成。[EXP007 報告](../../experiments/v0.3.0/EXP007_greedy_test/REPORT.md)[EXP006 結果](../../experiments/v0.3.0/EXP006_action_space_optimization/REPORT.md) · [EXP007 指令](../../experiments/v0.3.0/EXP007_greedy_test/README.md)
 
 ## 動作與狀態
 
