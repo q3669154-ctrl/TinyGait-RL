@@ -96,9 +96,9 @@ python ./analysis/summarize_experiments.py
 
 ## 下一步
 
-EXP007 觀察到 49 次雙步循環，100 筆獎勵皆為 −0.02。尚缺獨立位移量測。下一步 v0.4.0／EXP008 將先量測感測器基線及姿態影響。
+EXP007 觀察到 49 次雙步循環，100 筆獎勵皆為 −0.02。EXP008 已完成一輪靜止基線與兩輪固定循環。EXP009 將測試 0.1 cm 死區，實際推進仍待獨立量測。[EXP008 報告](experiments/v0.4.0/EXP008_sensor_baseline/REPORT.md) · [EXP009 計畫](experiments/v0.4.0/EXP009_reward_optimization/README.md)
 
-若純策略仍無法有效推進，下一階段將優先研究獎勵機制（暫定 v0.4.0）：檢查 0.5 cm 死區是否忽略微小位移、機體姿態對超音波測距的影響，以及多步淨位移獎勵的可行性。上述均為待驗證假設，尚不能確認存在獎勵漏洞利用，也不預先假設修改獎勵必然改善步態。
+0.1 cm 高於本次靜止測距相鄰變化的 P99，但多距離校正與受控姿態比較仍待完成。[v0.4.0 操作說明](versions/v0.4.0/README.md)
 
 [v0.3.0 操作說明](versions/v0.3.0/README.md) · [研究路線圖](docs/ROADMAP.md) · [開發紀錄](docs/DEVELOPMENT_LOG.md) · [版本紀錄](CHANGELOG.md)
 

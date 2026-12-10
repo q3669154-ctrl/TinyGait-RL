@@ -1,5 +1,9 @@
 # 版本紀錄
 
+## v0.4.0（開發中）
+
+[EXP008](experiments/v0.4.0/EXP008_sensor_baseline/REPORT.md) 已封存靜止基線及固定循環。診斷在同一條 TCP 連線先確認 RESET，再查詢姿態和距離。[EXP009](experiments/v0.4.0/EXP009_reward_optimization/README.md) 的候選訓練門檻為 0.1 cm，使用獨立 Q-Table，待實機驗證。
+
 ## v0.3.0（本階段研究完成）
 
 [EXP006](experiments/v0.3.0/EXP006_action_space_optimization/REPORT.md) 移除 ±50 μs 動作，採用 25 × 8 的獨立 Q-Table，共 140 組合法狀態與動作。每次 HOME 和動作後驗證控制器回報的姿態，異常時停止並嘗試關閉馬達。保留原有獎勵、探索率排程及硬體安全範圍。已完成 10,000 步實機訓練並封存。[EXP007](experiments/v0.3.0/EXP007_greedy_test/REPORT.md) 完成一輪 100 步純策略測試並封存。

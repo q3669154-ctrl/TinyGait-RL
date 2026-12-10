@@ -1,0 +1,36 @@
+{
+  "rows": 45,
+  "status_counts": {
+    "ok": 45
+  },
+  "statistics_phase": "after_action",
+  "data_status": "has_valid_samples",
+  "valid_count": 40,
+  "mean_cm": 87.46805,
+  "median_cm": 87.448,
+  "stddev_sample_cm": 0.037437092534491415,
+  "mad_cm": 0.017000000000010118,
+  "min_cm": 87.414,
+  "max_cm": 87.534,
+  "adjacent_valid_pairs": 39,
+  "adjacent_abs_delta_p95_cm": 0.08600000000001273,
+  "adjacent_abs_delta_p99_cm": 0.09654000000001015,
+  "scored_actions": 40,
+  "reward_totals": {
+    "reward_original": -0.8,
+    "reward_db_0.0": -0.7150000000000063,
+    "reward_db_0.1": -0.9030000000000087,
+    "reward_db_0.2": -0.8,
+    "reward_db_0.3": -0.8,
+    "reward_db_0.5": -0.8
+  },
+  "source_file": "cycle_20261210-154130.csv",
+  "source_sha256": "7258a309c988c6d81aa591aeeac1c9174410b6ad2a3b27e21347b15af0d62373",
+  "distance_delta_pass_counts": {
+    "0.0": 40,
+    "0.1": 1,
+    "0.2": 0,
+    "0.3": 0,
+    "0.5": 0
+  }
+}
