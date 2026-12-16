@@ -1,5 +1,11 @@
 # TinyGait
 
+![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
+![ESP32-S3](https://img.shields.io/badge/ESP32-S3-E7352C?logo=espressif&logoColor=white)
+![AI Assisted by OpenAI Codex](https://img.shields.io/badge/AI_Assisted-OpenAI_Codex-10A37F)
+![RL Q-Learning](https://img.shields.io/badge/RL-Q--Learning-orange)
+![Version v0.4.0](https://img.shields.io/badge/Version-v0.4.0-blue)
+
 **如何讓機器人自己找到前進的辦法**
 
 起因是看了https://www.instructables.com/Q-Learning-machine-Learning-Crawler/
@@ -8,6 +14,18 @@
 第一階段使用兩顆伺服馬達和冰棒棍做了一支能上下、前後擺動的小機械臂，裝在小車上。在訓練前先設定好每次能動哪一軸、往哪個方向動、動多少，再讓小車自己試著把這些動作串起來。這就是 TinyGait。
 
 到了 EXP009，小車進入第二階段。前幾次訓練的效果不太理想，我懷疑是 SG90 的推力不夠，就把兩顆馬達換成 MG996R，順便拿之前剩下的 MG996 支架來當下半截機械臂。
+
+這個專案是我和 AI 一起完成的。
+目前程式方面是使用Codex進行Vibe Coding，硬體組裝、機構改裝、實機測試和實驗方向則由我負責。
+
+## 小車動起來的樣子
+
+| 還沒練滿 10,000 步 | 練完 10,000 步後 |
+| :---: | :---: |
+| ![訓練滿一萬步前，從側面看車尾的機械臂推拉](assets/training-before.gif) | ![訓練滿一萬步後，從上方看小車與機械臂的動作](assets/training-after.gif) |
+| [完整影片 · 約 22 秒](assets/training-before.mp4) | [完整影片 · 約 23 秒](assets/training-after.mp4) |
+
+兩段動圖都取自影片的第 4～12 秒，原速播放。拍攝角度不同，可以看看手臂怎麼動。至於小車走了多遠，下面有實際拿尺量的結果。完整影片保留原速，已移除聲音。
 
 ## 它學會了什麼？
 
@@ -28,6 +46,14 @@ EXP009 訓練完 10,000 步後關掉隨機探索，用最後存下來的策略�
 訓練一開始小車會隨機嘗試動作，之後逐漸降低隨機探索的機率。測試時關掉隨機探索，固定使用學好的表格，每次都選分數最高的合法動作。這就是報告裡的「純策略測試」。
 
 超音波讀值也會受到車身傾斜和周圍物體影響。所以會另外量車體從起點到終點的距離。
+
+## 練了 10,000 步，分數怎麼變？
+
+![EXP009 累積獎勵曲線，前兩千步在零附近起伏，最後累積到 +917.560](assets/exp009-reward.png)
+
+前兩千步，分數一直在零附近上下跑，之後才慢慢往上爬。圖上的空心圓是我調整小車位置的 12 次紀錄，橘色菱形是第 6,770 步沒電、停下來充電的時候。
+
+這條線把每一步拿到的分數加起來。分數越積越多，最後學到的走法也會走得最遠嗎？[看 EXP009 的完整紀錄和圖表](experiments/v0.4.0/EXP009_reward_optimization/REPORT.md)
 
 ## 兩軸輪流動，能走得更遠嗎？
 
@@ -97,7 +123,11 @@ python -B .\versions\v0.4.0\test_exp010.py -v
 
 早期實驗使用兩顆 SG90，從 EXP009 開始換成 MG996R。
 
-實機需要支援 V6 通訊協定的韌體，目前儲存庫尚未收錄韌體。[詳細硬體紀錄](hardware/components.md)
+| EXP009 改裝前 | EXP009 改裝後 |
+| :---: | :---: |
+| ![改裝前的小車與車尾機械臂](assets/hardware-before.jpg) | ![改裝後的小車與車尾機械臂](assets/hardware-after.jpg) |
+
+小車用 [ESP32-S3 V6 韌體](firmware/README.md) 接收電腦指令。Wi-Fi 設定只填在本機，接線方式見[詳細硬體紀錄](hardware/components.md)。
 
 ## 實機安全
 
@@ -105,4 +135,4 @@ python -B .\versions\v0.4.0\test_exp010.py -v
 - 先確認供電能力、共地與接線，再通電。長時間訓練期間定期檢查供電與馬達狀態。
 - 保持實驗區域淨空，避免寵物進入；需要移動機體或更換電池時，先停止訓練並記錄干預步數，恢復時重新建立測距基準。
 - 通訊失敗立即停止訓練。若 OFF 沒有收到確認，馬達仍可能帶電，必要時手動切斷馬達電源。
-- 舊紀錄指出韌體沒有獨立看門狗。現有來源缺少韌體，相關保護未重新驗證。
+- V6 程式會檢查 TCP 斷線和約 12 秒的指令逾時。這項保護依賴韌體持續執行。收到 `OK STOP` 時馬達仍可能出力，停用兩軸 PWM 要確認 `OK OFF`。
