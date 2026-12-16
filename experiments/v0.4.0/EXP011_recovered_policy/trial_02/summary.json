@@ -1,0 +1,40 @@
+{
+  "trained_steps": 9884,
+  "trial": 2,
+  "started": "2026-12-16T01:31:56.815+08:00",
+  "before": {
+    "checkpoint": "39ce62572b02cd3b4617fcce25f4344da8b05410ed4830c8336a84c407f4afb4",
+    "q": "80a51bbc9a95a693a268f7196dc39c2985e700ac0939e60b542109699e33e4dc"
+  },
+  "off_confirmed": true,
+  "confirmed_moves": 100,
+  "events": [],
+  "completed": true,
+  "recorded_steps": 100,
+  "ended": "2026-12-16T01:34:34.268+08:00",
+  "memory_q_after": "80a51bbc9a95a693a268f7196dc39c2985e700ac0939e60b542109699e33e4dc",
+  "after": {
+    "checkpoint": "39ce62572b02cd3b4617fcce25f4344da8b05410ed4830c8336a84c407f4afb4",
+    "q": "80a51bbc9a95a693a268f7196dc39c2985e700ac0939e60b542109699e33e4dc"
+  },
+  "unchanged": true,
+  "valid_steps": 100,
+  "reward": 22.765,
+  "sensor_net_cm": 24.439,
+  "actions": {
+    "3": 1,
+    "4": 25,
+    "6": 25,
+    "5": 25,
+    "7": 24
+  },
+  "status_counts": {
+    "ok": 100
+  },
+  "periods": {
+    "4": 92
+  },
+  "invalid_cycle_windows": 0,
+  "nonpositive_cycle_windows": 6,
+  "greedy": true
+}

@@ -1,0 +1,62 @@
+{
+  "trained_steps": 9884,
+  "trial": 5,
+  "started": "2026-12-16T01:49:26.865+08:00",
+  "before": {
+    "checkpoint": "39ce62572b02cd3b4617fcce25f4344da8b05410ed4830c8336a84c407f4afb4",
+    "q": "80a51bbc9a95a693a268f7196dc39c2985e700ac0939e60b542109699e33e4dc"
+  },
+  "off_confirmed": true,
+  "confirmed_moves": 100,
+  "events": [
+    {
+      "time": "2026-12-16T01:49:39.104+08:00",
+      "confirmed_moves": 6,
+      "detail": "測距 recovered，讀值 106.038"
+    },
+    {
+      "time": "2026-12-16T01:49:49.107+08:00",
+      "confirmed_moves": 12,
+      "detail": "測距 recovered，讀值 58.807"
+    },
+    {
+      "time": "2026-12-16T01:49:51.371+08:00",
+      "confirmed_moves": 13,
+      "detail": "測距 recovered，讀值 105.335"
+    },
+    {
+      "time": "2026-12-16T01:50:04.500+08:00",
+      "confirmed_moves": 21,
+      "detail": "測距 recovered，讀值 103.706"
+    }
+  ],
+  "completed": true,
+  "recorded_steps": 100,
+  "ended": "2026-12-16T01:52:07.641+08:00",
+  "memory_q_after": "80a51bbc9a95a693a268f7196dc39c2985e700ac0939e60b542109699e33e4dc",
+  "after": {
+    "checkpoint": "39ce62572b02cd3b4617fcce25f4344da8b05410ed4830c8336a84c407f4afb4",
+    "q": "80a51bbc9a95a693a268f7196dc39c2985e700ac0939e60b542109699e33e4dc"
+  },
+  "unchanged": true,
+  "valid_steps": 96,
+  "reward": 21.78,
+  "sensor_net_cm": 22.842,
+  "actions": {
+    "3": 1,
+    "4": 25,
+    "6": 25,
+    "5": 25,
+    "7": 24
+  },
+  "status_counts": {
+    "ok": 96,
+    "recovered": 4
+  },
+  "periods": {
+    "4": 92
+  },
+  "invalid_cycle_windows": 20,
+  "nonpositive_cycle_windows": 0,
+  "greedy": true
+}

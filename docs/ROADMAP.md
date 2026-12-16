@@ -15,10 +15,18 @@ v0.2.0 已完成 EXP004 的 10,000 步訓練與 EXP005 的單輪純策略測試�
 
 ## v0.3.0／EXP007 純策略測試
 
-[EXP007](../experiments/v0.3.0/EXP007_greedy_test/REPORT.md) 已完成一輪，仍有短循環。[EXP008](../experiments/v0.4.0/EXP008_sensor_baseline/REPORT.md) 已建立靜止基線並離線比較固定循環的獎勵。下一步 [EXP009](../experiments/v0.4.0/EXP009_reward_optimization/README.md) 從零訓練，以 0.1 cm 進行比較。多距離校正、受控姿態干擾和獨立位移量測仍待完成。
+[EXP007](../experiments/v0.3.0/EXP007_greedy_test/REPORT.md) 已完成一輪，仍有短循環。[EXP008](../experiments/v0.4.0/EXP008_sensor_baseline/REPORT.md) 已建立靜止基線並離線比較固定循環的獎勵。
+
+## v0.4.0／硬體升級與步態驗證
+
+[EXP009](../experiments/v0.4.0/EXP009_reward_optimization/REPORT.md) 已完成 MG996R 升級與訓練。[EXP010](../experiments/v0.4.0/EXP010_greedy_test/REPORT.md) 已完成五輪純策略測試。後續可用固定鏡頭及量尺檢驗姿態與測距跳變的關係。
+
+## [EXP011 歷史策略測試](../experiments/v0.4.0/EXP011_recovered_policy/README.md)（已完成）
+
+第 9,884 步的策略會讓兩軸輪流動。這個步數是在檢視訓練紀錄後選出的。關掉隨機探索後，[五輪測試](../experiments/v0.4.0/EXP011_recovered_policy/REPORT.md) 每輪都跑了 100 步，尺量約前進 23～24 公分。下一階段想先換幾種地面，看看這套步態還能不能穩定前進。
 
 ## 後續方向
 
-- 補齊可公開的 V6 韌體、接線圖、硬體版本資料與機體照片。
+- 補齊可公開的 V6 韌體、實際供電規格、硬體版本資料與機體照片。
 - 比較 SG90 和 MG90S，重新校正安全活動範圍，並評估機體重量與馬達負載。
 - 比較不同地面和負載。等基線與獨立量測建立後，再評估 DQN 與 MuJoCo 模擬到實機的可行性。

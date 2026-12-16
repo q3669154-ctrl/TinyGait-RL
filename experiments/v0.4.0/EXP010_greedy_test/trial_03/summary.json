@@ -1,0 +1,79 @@
+{
+  "trial": 3,
+  "started": "2026-12-16T00:26:12.349+08:00",
+  "before": {
+    "checkpoint": "58d8cb7616d58d9dba590cc67656087d39c6944b4e1a644e20d5a322ae17d677",
+    "q": "1b7c8f04f43757c5a30fac516d12a3dc23596e2a9518e854a1e1e51368f415c5"
+  },
+  "off_confirmed": true,
+  "confirmed_moves": 100,
+  "events": [
+    {
+      "time": "2026-12-16T00:27:23.382+08:00",
+      "confirmed_moves": 42,
+      "detail": "測距 recovered，讀值 58.224"
+    },
+    {
+      "time": "2026-12-16T00:27:25.658+08:00",
+      "confirmed_moves": 43,
+      "detail": "測距 recovered，讀值 106.57"
+    },
+    {
+      "time": "2026-12-16T00:27:27.971+08:00",
+      "confirmed_moves": 44,
+      "detail": "測距 recovered，讀值 57.795"
+    },
+    {
+      "time": "2026-12-16T00:27:30.247+08:00",
+      "confirmed_moves": 45,
+      "detail": "測距 recovered，讀值 106.124"
+    },
+    {
+      "time": "2026-12-16T00:27:32.601+08:00",
+      "confirmed_moves": 46,
+      "detail": "測距 recovered，讀值 57.384"
+    },
+    {
+      "time": "2026-12-16T00:27:34.871+08:00",
+      "confirmed_moves": 47,
+      "detail": "測距 recovered，讀值 105.764"
+    },
+    {
+      "time": "2026-12-16T00:27:43.495+08:00",
+      "confirmed_moves": 52,
+      "detail": "測距 recovered，讀值 56.406"
+    },
+    {
+      "time": "2026-12-16T00:27:56.844+08:00",
+      "confirmed_moves": 60,
+      "detail": "測距 recovered，讀值 102.78"
+    }
+  ],
+  "completed": true,
+  "recorded_steps": 100,
+  "ended": "2026-12-16T00:28:59.978+08:00",
+  "memory_q_after": "1b7c8f04f43757c5a30fac516d12a3dc23596e2a9518e854a1e1e51368f415c5",
+  "after": {
+    "checkpoint": "58d8cb7616d58d9dba590cc67656087d39c6944b4e1a644e20d5a322ae17d677",
+    "q": "1b7c8f04f43757c5a30fac516d12a3dc23596e2a9518e854a1e1e51368f415c5"
+  },
+  "unchanged": true,
+  "valid_steps": 92,
+  "reward": 13.646,
+  "sensor_net_cm": 15.469,
+  "actions": {
+    "3": 1,
+    "4": 50,
+    "5": 49
+  },
+  "status_counts": {
+    "ok": 92,
+    "recovered": 8
+  },
+  "periods": {
+    "2": 96
+  },
+  "invalid_cycle_windows": 17,
+  "nonpositive_cycle_windows": 3,
+  "greedy": true
+}

@@ -1,0 +1,99 @@
+{
+  "trial": 1,
+  "started": "2026-12-16T00:09:20.757+08:00",
+  "before": {
+    "checkpoint": "58d8cb7616d58d9dba590cc67656087d39c6944b4e1a644e20d5a322ae17d677",
+    "q": "1b7c8f04f43757c5a30fac516d12a3dc23596e2a9518e854a1e1e51368f415c5"
+  },
+  "off_confirmed": true,
+  "confirmed_moves": 100,
+  "events": [
+    {
+      "time": "2026-12-16T00:11:26.859+08:00",
+      "confirmed_moves": 74,
+      "detail": "測距 recovered，讀值 56.989"
+    },
+    {
+      "time": "2026-12-16T00:11:29.121+08:00",
+      "confirmed_moves": 75,
+      "detail": "測距 recovered，讀值 106.313"
+    },
+    {
+      "time": "2026-12-16T00:11:31.341+08:00",
+      "confirmed_moves": 76,
+      "detail": "測距 recovered，讀值 59.648"
+    },
+    {
+      "time": "2026-12-16T00:11:33.618+08:00",
+      "confirmed_moves": 77,
+      "detail": "測距 recovered，讀值 105.918"
+    },
+    {
+      "time": "2026-12-16T00:11:36.315+08:00",
+      "confirmed_moves": 78,
+      "detail": "測距 recovered，讀值 104.529"
+    },
+    {
+      "time": "2026-12-16T00:11:41.424+08:00",
+      "confirmed_moves": 80,
+      "detail": "測距 recovered，讀值 58.379"
+    },
+    {
+      "time": "2026-12-16T00:11:43.694+08:00",
+      "confirmed_moves": 81,
+      "detail": "測距 recovered，讀值 105.164"
+    },
+    {
+      "time": "2026-12-16T00:11:46.476+08:00",
+      "confirmed_moves": 82,
+      "detail": "測距 recovered，讀值 58.516"
+    },
+    {
+      "time": "2026-12-16T00:11:51.878+08:00",
+      "confirmed_moves": 85,
+      "detail": "測距 recovered，讀值 104.546"
+    },
+    {
+      "time": "2026-12-16T00:11:54.114+08:00",
+      "confirmed_moves": 86,
+      "detail": "測距 recovered，讀值 58.241"
+    },
+    {
+      "time": "2026-12-16T00:11:56.358+08:00",
+      "confirmed_moves": 87,
+      "detail": "測距 recovered，讀值 59.219"
+    },
+    {
+      "time": "2026-12-16T00:11:58.620+08:00",
+      "confirmed_moves": 88,
+      "detail": "測距 recovered，讀值 102.729"
+    }
+  ],
+  "completed": true,
+  "recorded_steps": 100,
+  "ended": "2026-12-16T00:12:17.557+08:00",
+  "memory_q_after": "1b7c8f04f43757c5a30fac516d12a3dc23596e2a9518e854a1e1e51368f415c5",
+  "after": {
+    "checkpoint": "58d8cb7616d58d9dba590cc67656087d39c6944b4e1a644e20d5a322ae17d677",
+    "q": "1b7c8f04f43757c5a30fac516d12a3dc23596e2a9518e854a1e1e51368f415c5"
+  },
+  "unchanged": true,
+  "valid_steps": 88,
+  "reward": 7.707,
+  "sensor_net_cm": 9.399,
+  "actions": {
+    "3": 1,
+    "4": 50,
+    "5": 49
+  },
+  "status_counts": {
+    "ok": 88,
+    "recovered": 12
+  },
+  "periods": {
+    "2": 96
+  },
+  "invalid_cycle_windows": 18,
+  "nonpositive_cycle_windows": 7,
+  "greedy": true
+}

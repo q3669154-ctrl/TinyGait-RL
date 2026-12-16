@@ -1,6 +1,16 @@
 # v0.3.0 動作空間最佳化
 
-EXP006 想確認移除小幅度動作後，機器人是否能更有效地往前爬。10,000 步實機訓練已完成並封存。EXP007 已完成一輪 100 步並封存，v0.3.0 本階段研究完成。[EXP007 報告](../../experiments/v0.3.0/EXP007_greedy_test/REPORT.md)[EXP006 結果](../../experiments/v0.3.0/EXP006_action_space_optimization/REPORT.md) · [EXP007 指令](../../experiments/v0.3.0/EXP007_greedy_test/README.md)
+## 把小動作拿掉，小車會怎麼走？
+
+這次拿掉了 ±50 μs 的動作，只留下 ±100 和 ±200 μs。重新[訓練 10,000 步](../../experiments/v0.3.0/EXP006_action_space_optimization/REPORT.md) 後，關掉隨機探索一看，小車又回到了第一版的走法。上軸調整一次就停了，下軸來回擺，兩步一個循環。
+
+翻開 [EXP007 的測試紀錄](../../experiments/v0.3.0/EXP007_greedy_test/REPORT.md)，**整整 100 步，每一步都拿到 −0.02 分。**
+
+當時的規則是做完一個動作，超音波讀值至少要差 0.5 公分，才會把這個變化算進分數。這一輪沒有一步達到門檻，所以每次都只扣了動作本身的 0.02 分。
+
+如果小車每次真的只往前挪一點點，程式會不會都漏算了？這一輪沒有實際量測位移，所以還沒辦法確認，到了[下一版](../v0.4.0/README.md)先讓小車停著，看看超音波讀值自己會跳多少。
+
+[EXP007 測試指令](../../experiments/v0.3.0/EXP007_greedy_test/README.md)
 
 ## 動作與狀態
 

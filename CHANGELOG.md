@@ -1,8 +1,10 @@
 # 版本紀錄
 
-## v0.4.0（開發中）
+## v0.4.0（本階段研究完成）
 
-[EXP008](experiments/v0.4.0/EXP008_sensor_baseline/REPORT.md) 已封存靜止基線及固定循環。診斷在同一條 TCP 連線先確認 RESET，再查詢姿態和距離。[EXP009](experiments/v0.4.0/EXP009_reward_optimization/README.md) 的候選訓練門檻為 0.1 cm，使用獨立 Q-Table，待實機驗證。
+[EXP008](experiments/v0.4.0/EXP008_sensor_baseline/REPORT.md) 已封存靜止基線及固定循環。診斷在同一條 TCP 連線先確認 RESET，再查詢姿態和距離。[EXP009](experiments/v0.4.0/EXP009_reward_optimization/REPORT.md) 完成 MG996R 硬體升級，封存 0.1 cm 門檻的 10,000 步訓練、圖表及現場事件。[EXP010](experiments/v0.4.0/EXP010_greedy_test/REPORT.md) 已完成五輪實機純策略測試，封存 500 步資料和現場紀錄。
+
+[EXP011](experiments/v0.4.0/EXP011_recovered_policy/REPORT.md) 從訓練紀錄重建第 9,884 步的評分表。五輪測試中，小車都用兩軸交替的四步循環前進，每 100 步尺量約 23～24 公分。另補上[腳位對照圖](hardware/pinout.svg)。
 
 ## v0.3.0（本階段研究完成）
 

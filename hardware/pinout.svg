@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 630" width="900" height="630" role="img" aria-labelledby="title desc">
+<title id="title">TinyGait v0.4.0 腳位對照</title>
+<desc id="desc">依專案接線紀錄繪製，僅表示訊號與電源對應，不表示實體腳位排列。</desc>
+<rect width="900" height="630" rx="16" fill="#f4f7fa"/>
+<g font-family="Microsoft JhengHei, Noto Sans CJK TC, sans-serif" font-size="20" fill="#17304a">
+<text x="32" y="43" font-weight="bold" font-size="26">TinyGait　腳位對照</text>
+<text x="866" y="42" text-anchor="end" font-size="17">v0.4.0　／　依實機接線紀錄整理</text>
+<rect x="30" y="68" width="230" height="434" rx="11" fill="white" stroke="#183b59" stroke-width="2"/><rect x="30" y="68" width="230" height="45" rx="9" fill="#183b59"/><text x="145.0" y="98" text-anchor="middle" fill="white" font-weight="bold">ESP32-S3</text>
+<rect x="505" y="68" width="360" height="201" rx="11" fill="white" stroke="#11665d" stroke-width="2"/><rect x="505" y="68" width="360" height="45" rx="9" fill="#11665d"/><text x="685.0" y="98" text-anchor="middle" fill="white" font-weight="bold">PCA9685</text>
+<rect x="505" y="301" width="360" height="201" rx="11" fill="white" stroke="#694089" stroke-width="2"/><rect x="505" y="301" width="360" height="45" rx="9" fill="#694089"/><text x="685.0" y="331" text-anchor="middle" fill="white" font-weight="bold">HC-SR04</text>
+<text x="145" y="146" text-anchor="middle">GPIO8</text><path d="M260 139h245" stroke="#11665d" stroke-width="3"/><rect x="309" y="124" width="147" height="30" rx="7" fill="#f4f7fa"/><text x="382" y="145" font-size="17" text-anchor="middle" fill="#11665d">I²C 資料</text><text x="551" y="146">SDA</text>
+<text x="145" y="182" text-anchor="middle">GPIO9</text><path d="M260 175h245" stroke="#11665d" stroke-width="3"/><rect x="309" y="160" width="147" height="30" rx="7" fill="#f4f7fa"/><text x="382" y="181" font-size="17" text-anchor="middle" fill="#11665d">I²C 時脈</text><text x="551" y="182">SCL</text>
+<text x="145" y="218" text-anchor="middle">3.3 V</text><path d="M260 211h245" stroke="#ad4e10" stroke-width="3"/><rect x="309" y="196" width="147" height="30" rx="7" fill="#f4f7fa"/><text x="382" y="217" font-size="17" text-anchor="middle" fill="#ad4e10">邏輯電源</text><text x="551" y="218">VCC</text>
+<text x="145" y="254" text-anchor="middle">GND</text><path d="M260 247h245" stroke="#526271" stroke-width="3"/><rect x="309" y="232" width="147" height="30" rx="7" fill="#f4f7fa"/><text x="382" y="253" font-size="17" text-anchor="middle" fill="#526271">共地</text><text x="551" y="254">GND</text>
+<text x="145" y="379" text-anchor="middle">GPIO10</text><path d="M260 372h245" stroke="#694089" stroke-width="3"/><rect x="309" y="357" width="147" height="30" rx="7" fill="#f4f7fa"/><text x="382" y="378" font-size="17" text-anchor="middle" fill="#694089">觸發 →</text><text x="551" y="379">TRIG</text>
+<text x="145" y="415" text-anchor="middle">GPIO11</text><path d="M260 408h245" stroke="#694089" stroke-width="3"/><rect x="309" y="393" width="147" height="30" rx="7" fill="#f4f7fa"/><text x="382" y="414" font-size="17" text-anchor="middle" fill="#694089">← 降至 3.3 V</text><text x="551" y="415">ECHO</text>
+<text x="145" y="451" text-anchor="middle">3.3 V</text><path d="M260 444h245" stroke="#ad4e10" stroke-width="3"/><rect x="309" y="429" width="147" height="30" rx="7" fill="#f4f7fa"/><text x="382" y="450" font-size="17" text-anchor="middle" fill="#ad4e10">本機供電</text><text x="551" y="451">VCC</text>
+<text x="145" y="487" text-anchor="middle">GND</text><path d="M260 480h245" stroke="#526271" stroke-width="3"/><rect x="309" y="465" width="147" height="30" rx="7" fill="#f4f7fa"/><text x="382" y="486" font-size="17" text-anchor="middle" fill="#526271">共地</text><text x="551" y="487">GND</text>
+<path d="M637 125v130" stroke="#d1dfdf" stroke-width="2"/>
+<g font-size="17" fill="#11665d"><text x="655" y="147">CH0　上軸 MG996R</text><text x="655" y="183">CH1　下軸 MG996R</text><text x="655" y="219">V+　外接伺服電源</text><text x="655" y="253">供電規格待補</text></g>
+<rect x="30" y="527" width="835" height="82" rx="10" fill="#e4ecf3"/>
+<text x="50" y="559" font-size="18">請依板上的 GPIO 標示對照。圖中排列不代表開發板實際的排針位置。</text>
+<text x="50" y="588" font-size="18">PCA9685 的 VCC 和 V+ 分開供電。圖中未標示外接電源負極的實際接點。</text>
+</g></svg>

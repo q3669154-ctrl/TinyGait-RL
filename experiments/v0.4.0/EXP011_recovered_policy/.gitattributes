@@ -1,0 +1,3 @@
+*.json -text
+*.csv -text
+protocol.log -text
