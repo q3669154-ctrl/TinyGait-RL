@@ -124,7 +124,6 @@ python -B .\versions\v0.4.0\test_exp010.py -v
 早期實驗使用兩顆 SG90，從 EXP009 開始換成 MG996R。
 
 | EXP009 改裝前 | EXP009 改裝後 |
-左圖為EXP009前，右圖為EXP009，主要是換馬達以及更新下部支架，讓其比較穩固。
 | :---: | :---: |
 | ![改裝前的小車與車尾機械臂](assets/hardware-before.jpg) | ![改裝後的小車與車尾機械臂](assets/hardware-after.jpg) |
 
