@@ -128,6 +128,7 @@ python -B .\versions\v0.4.0\test_exp010.py -v
 | ![改裝前的小車與車尾機械臂](assets/hardware-before.jpg) | ![改裝後的小車與車尾機械臂](assets/hardware-after.jpg) |
 
 小車用 [ESP32-S3 V6 韌體](firmware/README.md) 接收電腦指令。Wi-Fi 設定只填在本機，接線方式見[詳細硬體紀錄](hardware/components.md)。
+左圖為EXP009前，右圖為EXP009，主要是換馬達以及更新下部支架，讓其比較穩固。
 
 ## 實機安全
 
