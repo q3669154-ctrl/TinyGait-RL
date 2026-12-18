@@ -1,0 +1,53 @@
+{
+  "trained_steps": 9884,
+  "trial": 2,
+  "before": {
+    "checkpoint": "39ce62572b02cd3b4617fcce25f4344da8b05410ed4830c8336a84c407f4afb4",
+    "q": "80a51bbc9a95a693a268f7196dc39c2985e700ac0939e60b542109699e33e4dc"
+  },
+  "off_confirmed": true,
+  "confirmed_moves": 79,
+  "events": [
+    {
+      "confirmed_moves": 78,
+      "detail": "測距 recovered，讀值 56.544"
+    },
+    {
+      "confirmed_moves": 79,
+      "detail": "測距 invalid，讀值 None"
+    },
+    {
+      "confirmed_moves": 79,
+      "detail": "RuntimeError Distance not reliable after 3 attempts; stopping"
+    }
+  ],
+  "completed": false,
+  "recorded_steps": 79,
+  "memory_q_after": "80a51bbc9a95a693a268f7196dc39c2985e700ac0939e60b542109699e33e4dc",
+  "after": {
+    "checkpoint": "39ce62572b02cd3b4617fcce25f4344da8b05410ed4830c8336a84c407f4afb4",
+    "q": "80a51bbc9a95a693a268f7196dc39c2985e700ac0939e60b542109699e33e4dc"
+  },
+  "unchanged": true,
+  "valid_steps": 77,
+  "reward": 16.314,
+  "sensor_net_cm": 17.664,
+  "actions": {
+    "3": 1,
+    "4": 20,
+    "6": 20,
+    "5": 19,
+    "7": 19
+  },
+  "status_counts": {
+    "ok": 77,
+    "recovered": 1,
+    "invalid": 1
+  },
+  "periods": {
+    "4": 71
+  },
+  "invalid_cycle_windows": 2,
+  "nonpositive_cycle_windows": 2,
+  "greedy": true
+}

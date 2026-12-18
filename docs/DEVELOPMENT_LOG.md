@@ -1,5 +1,11 @@
 # 開發紀錄
 
+## v0.5.0｜輪子到了磁磚縫，小車就原地打滑
+
+[EXP012](../experiments/v0.5.0/EXP012_surface_generalization/REPORT.md) 貼著砂紙時，磁磚四輪都量到 0 公分。[EXP013](../experiments/v0.5.0/EXP013_without_sandpaper/REPORT.md) 拿掉砂紙後，三輪量到約 13、10、19 公分，另一輪忘了量。最後一輪我看到輪子到了接縫就原地打滑。前幾輪沒有確認輪子的位置，原因仍不確定。
+
+我也補上 EXP010～EXP013 的實際量法。每輪都從當下的位置算起，場地夠就接著跑。HOME 只固定手臂姿態。
+
 ## v0.4.0｜測試完感覺只是單純在原地來回嚕
 
 先用 [EXP008](../experiments/v0.4.0/EXP008_sensor_baseline/REPORT.md) 量了 200 次靜止距離，再讓手臂反覆推拉，記下 60 個完整動作。[EXP009](../experiments/v0.4.0/EXP009_reward_optimization/REPORT.md) 換上 MG996R 後，把獎勵門檻設為 0.1 公分，跑完 10,000 步。途中因為塊狀強的緣故調整了 12 次位置，到第 6,770 步遇到行充沒電所以先暫停充電。

@@ -1,0 +1,43 @@
+Policy checkpoint: 9884 completed training steps
+ESP> STATUS upper=1600 lower=1600 enabled=0 stopped=1
+ESP> OK RESET
+ESP> STATUS upper=1600 lower=1600 enabled=0 stopped=0
+ESP> DIST 104.546
+ESP> OK HOME
+ESP> POSE 1600 1600
+ESP> ERR DISTANCE
+Distance anomaly 1/3: nan; no movement during retry
+ESP> DIST 104.666
+ESP> OK LOWER
+ESP> POSE 1600 1500
+ESP> DIST 104.855
+Step 1: action=3 pose=(1600, 1500) reward=-0.20900000000000715
+ESP> OK UPPER
+ESP> POSE 1800 1500
+ESP> ERR DISTANCE
+Distance anomaly 1/3: nan; no movement during retry
+ESP> DIST 103.826
+Step 2: action=4 pose=(1800, 1500) reward=None
+ESP> OK LOWER
+ESP> POSE 1800 1700
+ESP> DIST 103.843
+Step 3: action=6 pose=(1800, 1700) reward=-0.02
+ESP> OK UPPER
+ESP> POSE 1600 1700
+ESP> DIST 103.775
+Step 4: action=5 pose=(1600, 1700) reward=-0.02
+ESP> OK LOWER
+ESP> POSE 1600 1500
+ESP> DIST 104.221
+Step 5: action=7 pose=(1600, 1500) reward=-0.46599999999999797
+ESP> OK UPPER
+ESP> POSE 1800 1500
+ESP> ERR DISTANCE
+Distance anomaly 1/3: nan; no movement during retry
+ESP> ERR DISTANCE
+Distance anomaly 2/3: nan; no movement during retry
+ESP> ERR DISTANCE
+Distance anomaly 3/3: nan; no movement during retry
+Step 6: action=4 pose=(1800, 1500) reward=None
+ESP> OK OFF
+[SAFETY] OFF acknowledged by ESP32.

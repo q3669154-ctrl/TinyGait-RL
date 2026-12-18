@@ -4,7 +4,7 @@
 ![ESP32-S3](https://img.shields.io/badge/ESP32-S3-E7352C?logo=espressif&logoColor=white)
 ![AI Assisted by OpenAI Codex](https://img.shields.io/badge/AI_Assisted-OpenAI_Codex-10A37F)
 ![RL Q-Learning](https://img.shields.io/badge/RL-Q--Learning-orange)
-![Version v0.4.0](https://img.shields.io/badge/Version-v0.4.0-blue)
+![Version v0.5.0](https://img.shields.io/badge/Version-v0.5.0-blue)
 
 **如何讓機器人自己找到前進的辦法**
 
@@ -77,7 +77,9 @@ EXP011 第 3 輪量到的終點落在 23 和 24 公分之間，所以平均也�
 
 ### 換到磁磚上，還走得動嗎？
 
-我讓小車用同一套步態在兩種地面各跑完四輪。每輪 100 步，墊子上拿尺量約前進 24～25 公分，磁磚上四輪都是 0 公分。為什麼會差這麼多，還要再查。[看 EXP012 的比較和五次中斷紀錄](experiments/v0.5.0/EXP012_surface_generalization/REPORT.md)
+我讓小車用同一套步態在兩種地面各跑完四輪。每輪 100 步，墊子上拿尺量約前進 24～25 公分，磁磚上四輪都是 0 公分。[看 EXP012 的比較和五次中斷紀錄](experiments/v0.5.0/EXP012_surface_generalization/REPORT.md)
+
+後來我把腳掌底下的砂紙拿掉，小車在磁磚上也走得動了。四輪裡有三輪拿尺量，分別走了約 13、10、19 公分。最後一輪我還看到輪子一到磁磚縫，小車就開始原地打滑。[看 EXP013 的測試紀錄](experiments/v0.5.0/EXP013_without_sandpaper/REPORT.md)
 
 ## 實驗紀錄
 
@@ -95,7 +97,8 @@ EXP011 第 3 輪量到的終點落在 23 和 24 公分之間，所以平均也�
 | v0.4.0 | [EXP009 更換馬達與調整獎勵門檻](experiments/v0.4.0/EXP009_reward_optimization/REPORT.md) | 換上 MG996R，完成 10,000 步訓練 |
 | v0.4.0 | [EXP010 最終策略測試](experiments/v0.4.0/EXP010_greedy_test/REPORT.md) | 完成 5 輪，每輪 100 步 |
 | v0.4.0 | [EXP011 重建第 9,884 步的策略](experiments/v0.4.0/EXP011_recovered_policy/REPORT.md) | 完成 5 輪，每輪 100 步，前進約 23～24 公分 |
-| [v0.5.0 開發中](versions/v0.5.0/README.md) | [EXP012 換個地面還走得動嗎？](experiments/v0.5.0/EXP012_surface_generalization/REPORT.md) | 各跑完四輪，每 100 步墊子約 24～25 公分，磁磚 0 公分 |
+| [v0.5.0](versions/v0.5.0/README.md) | [EXP012 換個地面還走得動嗎？](experiments/v0.5.0/EXP012_surface_generalization/REPORT.md) | 各跑完四輪，每 100 步墊子約 24～25 公分，磁磚 0 公分 |
+| v0.5.0 | [EXP013 拿掉腳掌的砂紙](experiments/v0.5.0/EXP013_without_sandpaper/REPORT.md) | 墊子四輪平均 22.25 公分，磁磚三輪有尺量，平均 14 公分 |
 
 [研究路線圖](docs/ROADMAP.md) · [開發紀錄](docs/DEVELOPMENT_LOG.md) · [版本紀錄](CHANGELOG.md)
 

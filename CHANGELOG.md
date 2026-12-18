@@ -1,6 +1,8 @@
 # 版本紀錄
 
-## v0.5.0（開發中，尚未發版）
+## v0.5.0（本階段研究完成）
+
+完成 [EXP013 無砂紙測試](experiments/v0.5.0/EXP013_without_sandpaper/REPORT.md)，封存八輪完整測試和六次中止紀錄。補充 EXP010～EXP013 的量法，每輪用當下位置當作 0 公分，前方空間足夠時接著跑。
 
 新增[地面測試程式](versions/v0.5.0/README.md)與 [EXP012 報告](experiments/v0.5.0/EXP012_surface_generalization/REPORT.md)。沿用 EXP011 的第 9,884 步策略，沒有重訓。兩種地面各完成四輪，另保留五次中斷的[試跑紀錄](experiments/v0.5.0/EXP012_surface_generalization/INDEX.md)。
 
