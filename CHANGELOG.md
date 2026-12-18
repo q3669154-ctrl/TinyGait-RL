@@ -1,5 +1,9 @@
 # 版本紀錄
 
+## v0.5.0（開發中，尚未發版）
+
+新增[地面測試程式](versions/v0.5.0/README.md)與 [EXP012 報告](experiments/v0.5.0/EXP012_surface_generalization/REPORT.md)。沿用 EXP011 的第 9,884 步策略，沒有重訓。兩種地面各完成四輪，另保留五次中斷的[試跑紀錄](experiments/v0.5.0/EXP012_surface_generalization/INDEX.md)。
+
 ## v0.4.0（本階段研究完成）
 
 [EXP008](experiments/v0.4.0/EXP008_sensor_baseline/REPORT.md) 已封存靜止基線及固定循環。診斷在同一條 TCP 連線先確認 RESET，再查詢姿態和距離。[EXP009](experiments/v0.4.0/EXP009_reward_optimization/REPORT.md) 完成 MG996R 硬體升級，封存 0.1 cm 門檻的 10,000 步訓練、圖表及現場事件。[EXP010](experiments/v0.4.0/EXP010_greedy_test/REPORT.md) 已完成五輪實機純策略測試，封存 500 步資料和現場紀錄。

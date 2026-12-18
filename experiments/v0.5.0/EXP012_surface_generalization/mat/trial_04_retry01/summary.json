@@ -1,0 +1,102 @@
+{
+  "trained_steps": 9884,
+  "trial": 4,
+  "before": {
+    "checkpoint": "39ce62572b02cd3b4617fcce25f4344da8b05410ed4830c8336a84c407f4afb4",
+    "q": "80a51bbc9a95a693a268f7196dc39c2985e700ac0939e60b542109699e33e4dc"
+  },
+  "off_confirmed": true,
+  "confirmed_moves": 91,
+  "events": [
+    {
+      "confirmed_moves": 30,
+      "detail": "測距 recovered，讀值 15.967",
+      "elapsed_s": 69.679
+    },
+    {
+      "confirmed_moves": 31,
+      "detail": "測距 recovered，讀值 101.837",
+      "elapsed_s": 72.557
+    },
+    {
+      "confirmed_moves": 33,
+      "detail": "測距 recovered，讀值 18.848",
+      "elapsed_s": 77.574
+    },
+    {
+      "confirmed_moves": 35,
+      "detail": "測距 recovered，讀值 100.448",
+      "elapsed_s": 81.876
+    },
+    {
+      "confirmed_moves": 38,
+      "detail": "測距 recovered，讀值 18.539",
+      "elapsed_s": 87.977
+    },
+    {
+      "confirmed_moves": 41,
+      "detail": "測距 recovered，讀值 100.07",
+      "elapsed_s": 93.967
+    },
+    {
+      "confirmed_moves": 51,
+      "detail": "測距 recovered，讀值 96.606",
+      "elapsed_s": 112.887
+    },
+    {
+      "confirmed_moves": 57,
+      "detail": "測距 recovered，讀值 17.253",
+      "elapsed_s": 124.372
+    },
+    {
+      "confirmed_moves": 59,
+      "detail": "測距 recovered，讀值 93.862",
+      "elapsed_s": 129.042
+    },
+    {
+      "confirmed_moves": 89,
+      "detail": "測距 recovered，讀值 15.967",
+      "elapsed_s": 183.794
+    },
+    {
+      "confirmed_moves": 91,
+      "detail": "測距 too_close，讀值 10.633",
+      "elapsed_s": 187.231
+    },
+    {
+      "confirmed_moves": 91,
+      "detail": "RuntimeError Target too close: 10.633 cm; stopping",
+      "elapsed_s": 187.402
+    }
+  ],
+  "completed": false,
+  "recorded_steps": 91,
+  "memory_q_after": "80a51bbc9a95a693a268f7196dc39c2985e700ac0939e60b542109699e33e4dc",
+  "after": {
+    "checkpoint": "39ce62572b02cd3b4617fcce25f4344da8b05410ed4830c8336a84c407f4afb4",
+    "q": "80a51bbc9a95a693a268f7196dc39c2985e700ac0939e60b542109699e33e4dc"
+  },
+  "unchanged": true,
+  "valid_steps": 80,
+  "reward": 16.957,
+  "sensor_net_cm": 18.026,
+  "actions": {
+    "3": 1,
+    "4": 23,
+    "6": 23,
+    "5": 22,
+    "7": 22
+  },
+  "status_counts": {
+    "ok": 80,
+    "recovered": 10,
+    "too_close": 1
+  },
+  "periods": {
+    "4": 83
+  },
+  "invalid_cycle_windows": 38,
+  "nonpositive_cycle_windows": 0,
+  "greedy": true,
+  "duration_s": 187.403
+}

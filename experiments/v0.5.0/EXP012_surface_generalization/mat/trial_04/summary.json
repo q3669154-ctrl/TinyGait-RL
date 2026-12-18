@@ -1,0 +1,58 @@
+{
+  "trained_steps": 9884,
+  "trial": 4,
+  "before": {
+    "checkpoint": "39ce62572b02cd3b4617fcce25f4344da8b05410ed4830c8336a84c407f4afb4",
+    "q": "80a51bbc9a95a693a268f7196dc39c2985e700ac0939e60b542109699e33e4dc"
+  },
+  "off_confirmed": false,
+  "confirmed_moves": 99,
+  "events": [
+    {
+      "confirmed_moves": 99,
+      "detail": "KeyboardInterrupt ",
+      "elapsed_s": 216.172
+    },
+    {
+      "confirmed_moves": 99,
+      "detail": "OFF 未確認",
+      "elapsed_s": 217.812
+    }
+  ],
+  "completed": false,
+  "recorded_steps": 99,
+  "memory_q_after": "80a51bbc9a95a693a268f7196dc39c2985e700ac0939e60b542109699e33e4dc",
+  "after": {
+    "checkpoint": "39ce62572b02cd3b4617fcce25f4344da8b05410ed4830c8336a84c407f4afb4",
+    "q": "80a51bbc9a95a693a268f7196dc39c2985e700ac0939e60b542109699e33e4dc"
+  },
+  "unchanged": true,
+  "valid_steps": 99,
+  "reward": -0.9,
+  "sensor_net_cm": 0.96,
+  "actions": {
+    "3": 1,
+    "4": 25,
+    "6": 25,
+    "5": 24,
+    "7": 24
+  },
+  "status_counts": {
+    "ok": 99
+  },
+  "periods": {
+    "4": 91
+  },
+  "invalid_cycle_windows": 0,
+  "nonpositive_cycle_windows": 50,
+  "greedy": true,
+  "unrecorded_attempt": {
+    "start": [
+      1800,
+      1700
+    ],
+    "action": 5,
+    "pose_confirmed": false
+  },
+  "duration_s": 216.172
+}

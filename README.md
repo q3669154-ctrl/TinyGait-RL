@@ -71,9 +71,13 @@ EXP009 訓練完 10,000 步後關掉隨機探索，用最後存下來的策略�
 | 現場尺量 | 3 輪 | 5 輪 |
 | 平均前進距離（只算尺量） | 約 17.3 公分 | 約 23.8～24 公分 |
 
-EXP011 第 3 輪量到的終點落在 23 和 24 公分之間，所以平均也保留這個範圍。這次在同一個場地，訓練中途的走法反而走得更遠。換個地面還能不能走得一樣好，就留到下一階段再試。
+EXP011 第 3 輪量到的終點落在 23 和 24 公分之間，所以平均也保留這個範圍。這次在同一個場地，訓練中途的走法反而走得更遠。
 
 [看 EXP011 五輪的動作和量測紀錄](experiments/v0.4.0/EXP011_recovered_policy/REPORT.md)
+
+### 換到磁磚上，還走得動嗎？
+
+我讓小車用同一套步態在兩種地面各跑完四輪。每輪 100 步，墊子上拿尺量約前進 24～25 公分，磁磚上四輪都是 0 公分。為什麼會差這麼多，還要再查。[看 EXP012 的比較和五次中斷紀錄](experiments/v0.5.0/EXP012_surface_generalization/REPORT.md)
 
 ## 實驗紀錄
 
@@ -91,6 +95,7 @@ EXP011 第 3 輪量到的終點落在 23 和 24 公分之間，所以平均也�
 | v0.4.0 | [EXP009 更換馬達與調整獎勵門檻](experiments/v0.4.0/EXP009_reward_optimization/REPORT.md) | 換上 MG996R，完成 10,000 步訓練 |
 | v0.4.0 | [EXP010 最終策略測試](experiments/v0.4.0/EXP010_greedy_test/REPORT.md) | 完成 5 輪，每輪 100 步 |
 | v0.4.0 | [EXP011 重建第 9,884 步的策略](experiments/v0.4.0/EXP011_recovered_policy/REPORT.md) | 完成 5 輪，每輪 100 步，前進約 23～24 公分 |
+| [v0.5.0 開發中](versions/v0.5.0/README.md) | [EXP012 換個地面還走得動嗎？](experiments/v0.5.0/EXP012_surface_generalization/REPORT.md) | 各跑完四輪，每 100 步墊子約 24～25 公分，磁磚 0 公分 |
 
 [研究路線圖](docs/ROADMAP.md) · [開發紀錄](docs/DEVELOPMENT_LOG.md) · [版本紀錄](CHANGELOG.md)
 
