@@ -1,5 +1,9 @@
 # 版本紀錄
 
+## v0.6.0（開發中）
+
+封存 [EXP014 原速耗時分析](experiments/v0.6.0/EXP014_motion_timing/REPORT.md)。新增逐步計時工具與離線測試。保留三輪完整測試與一次中止紀錄，尚未調整動作速度。
+
 ## v0.5.0（本階段研究完成）
 
 完成 [EXP013 無砂紙測試](experiments/v0.5.0/EXP013_without_sandpaper/REPORT.md)，封存八輪完整測試和六次中止紀錄。補充 EXP010～EXP013 的量法，每輪用當下位置當作 0 公分，前方空間足夠時接著跑。

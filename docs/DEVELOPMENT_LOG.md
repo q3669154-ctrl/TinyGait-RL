@@ -1,5 +1,9 @@
 # 開發紀錄
 
+## v0.6.0｜走一步要等多久？
+
+[EXP014](../experiments/v0.6.0/EXP014_motion_timing/REPORT.md) 在瑜珈墊上跑完三輪，300 步共前進約 66 公分。我原本想先縮短 Python 的等待時間，實測這段只占 12.8%。送出單軸指令到收到回覆占 54.4%，其中也包含韌體等待時間。
+
 ## v0.5.0｜輪子到了磁磚縫，小車就原地打滑
 
 [EXP012](../experiments/v0.5.0/EXP012_surface_generalization/REPORT.md) 貼著砂紙時，磁磚四輪都量到 0 公分。[EXP013](../experiments/v0.5.0/EXP013_without_sandpaper/REPORT.md) 拿掉砂紙後，三輪量到約 13、10、19 公分，另一輪忘了量。最後一輪我看到輪子到了接縫就原地打滑。前幾輪沒有確認輪子的位置，原因仍不確定。

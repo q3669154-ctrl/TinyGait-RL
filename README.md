@@ -99,6 +99,7 @@ EXP011 第 3 輪量到的終點落在 23 和 24 公分之間，所以平均也�
 | v0.4.0 | [EXP011 重建第 9,884 步的策略](experiments/v0.4.0/EXP011_recovered_policy/REPORT.md) | 完成 5 輪，每輪 100 步，前進約 23～24 公分 |
 | [v0.5.0](versions/v0.5.0/README.md) | [EXP012 換個地面還走得動嗎？](experiments/v0.5.0/EXP012_surface_generalization/REPORT.md) | 各跑完四輪，每 100 步墊子約 24～25 公分，磁磚 0 公分 |
 | v0.5.0 | [EXP013 拿掉腳掌的砂紙](experiments/v0.5.0/EXP013_without_sandpaper/REPORT.md) | 墊子四輪平均 22.25 公分，磁磚三輪有尺量，平均 14 公分 |
+| [v0.6.0 開發中](versions/v0.6.0/README.md) | [EXP014 走一步要等多久？](experiments/v0.6.0/EXP014_motion_timing/REPORT.md) | 原速三輪合計約 66 公分，平均每步 1.56 秒 |
 
 [研究路線圖](docs/ROADMAP.md) · [開發紀錄](docs/DEVELOPMENT_LOG.md) · [版本紀錄](CHANGELOG.md)
 
