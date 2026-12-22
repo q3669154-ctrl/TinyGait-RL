@@ -45,8 +45,8 @@ v0.2.0 已完成 EXP004 的 10,000 步訓練與 EXP005 的單輪純策略測試�
 ## v0.6.0／動作速度最佳化（進行中）
 
 - [EXP014](../experiments/v0.6.0/EXP014_motion_timing/REPORT.md) 已完成原速測試，三輪平均每步約 1.56 秒，等待馬達指令回覆占 54.4%。
-- [EXP015](../experiments/v0.6.0/EXP015_motion_speed/REPORT.md) 已整理回測結果。暫用舊版 15 毫秒，先排查測距失敗與單軸停動。
-- EXP016 重複驗證候選設定，檢查速度、打滑和停止可靠性。
+- [EXP015](../experiments/v0.6.0/EXP015_motion_speed/REPORT.md) 已整理回測結果。暫用舊版 15 毫秒，測距失敗與單軸停動仍待排查。
+- [EXP016](../experiments/v0.6.0/EXP016_repeatability/REPORT.md) 已記錄實機測試。供電測試暫緩。v0.7.0 先做策略轉換和離線比對，排查馬達停動、測距異常及 OFF 未確認後，再測試獨立行走。
 
 以下其他研究方向先保留，未排入上述版本。
 
