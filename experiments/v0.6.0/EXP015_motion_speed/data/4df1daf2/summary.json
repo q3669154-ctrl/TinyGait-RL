@@ -1,0 +1,33 @@
+{
+  "trained_steps": 9884,
+  "trial": 2,
+  "before": {
+    "checkpoint": "39ce62572b02cd3b4617fcce25f4344da8b05410ed4830c8336a84c407f4afb4",
+    "q": "80a51bbc9a95a693a268f7196dc39c2985e700ac0939e60b542109699e33e4dc"
+  },
+  "after": {
+    "checkpoint": "39ce62572b02cd3b4617fcce25f4344da8b05410ed4830c8336a84c407f4afb4",
+    "q": "80a51bbc9a95a693a268f7196dc39c2985e700ac0939e60b542109699e33e4dc"
+  },
+  "off_confirmed": true,
+  "unchanged": true,
+  "valid_steps": 100,
+  "recorded_steps": 100,
+  "confirmed_moves": 100,
+  "completed": true,
+  "reward": 20.996,
+  "sensor_net_cm": 22.037,
+  "actions": {
+    "3": 1,
+    "4": 25,
+    "6": 25,
+    "5": 25,
+    "7": 24
+  },
+  "status_counts": {
+    "ok": 100
+  },
+  "greedy": true,
+  "memory_q_after": "80a51bbc9a95a693a268f7196dc39c2985e700ac0939e60b542109699e33e4dc",
+  "elapsed_seconds": 115.67
+}

@@ -1,0 +1,10 @@
+{
+  "experiment": "EXP015",
+  "baseline": "EXP014",
+  "profile": "stage1",
+  "wait_ms": 100,
+  "baseline_wait_ms": 200,
+  "segment_ms": 25,
+  "settle_ms": 350,
+  "step_us": 25
+}

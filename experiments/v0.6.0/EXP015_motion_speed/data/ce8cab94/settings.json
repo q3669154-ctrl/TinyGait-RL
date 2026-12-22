@@ -1,0 +1,6 @@
+{
+  "experiment": "EXP015",
+  "baseline": "EXP014",
+  "wait_ms": 150,
+  "baseline_wait_ms": 200
+}
