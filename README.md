@@ -4,7 +4,7 @@
 ![ESP32-S3](https://img.shields.io/badge/ESP32-S3-E7352C?logo=espressif&logoColor=white)
 ![AI Assisted by OpenAI Codex](https://img.shields.io/badge/AI_Assisted-OpenAI_Codex-10A37F)
 ![RL Q-Learning](https://img.shields.io/badge/RL-Q--Learning-orange)
-![Version v0.5.0](https://img.shields.io/badge/Version-v0.5.0-blue)
+![目前進度 v0.7.0](https://img.shields.io/badge/Development-v0.7.0-blue)
 
 **如何讓機器人自己找到前進的辦法**
 
@@ -15,6 +15,8 @@
 
 到了 EXP009，小車進入第二階段。前幾次訓練的效果不太理想，我懷疑是 SG90 的推力不夠，就把兩顆馬達換成 MG996R，順便拿之前剩下的 MG996 支架來當下半截機械臂。
 如果能早點發現推力不足的話，整個實驗其實可以更快完成，但就先這樣吧哈哈哈，還好有發現啦。
+
+到了 EXP019把訓練時學到的走法放進 ESP32-S3。之前每動一下都是透過電腦決定好要動哪一軸。之後只要接上行動電源和馬達電池，按住 BOOT 約3秒再放開它就能自己決定下一步怎麼動了。
 
 這個專案是我和 AI 一起完成的。
 目前程式方面是使用Codex進行Vibe Coding還有提供實驗建議以及數據整理跟分析，硬體組裝、機構改裝、實機測試和實驗方向則由我負責。
@@ -101,11 +103,23 @@ EXP011 第 3 輪量到的終點落在 23 和 24 公分之間，所以平均也�
 
 後來我把腳掌底下的砂紙拿掉，小車在磁磚上也走得動了。四輪裡有三輪拿尺量，分別走了約 13、10、19 公分。最後一輪發現輪子經過磁磚縫就會卡住然後原地打滑。[看 EXP013 的測試紀錄](experiments/v0.5.0/EXP013_without_sandpaper/REPORT.md)
 
+## 拔掉連接電腦的 USB 線，還走得動嗎？
+
+還記得前面那個練到一半，反而走得比較遠的步態嗎？最後我放進 ESP32-S3 的就是第 9,884 步學到的那一套。小車每做完一個動作，就照上、下兩軸剛才收到的位置指令查表，看看接下來該怎麼動。訓練還是在電腦上做，出門試跑就不用帶著電腦，也不用找 Wi-Fi 了。
+
+有一次拔掉 USB 線試跑，長按 BOOT，小車完全沒反應。我把它接回電腦再試一次，這回才看到按鍵有按到，倒數也跑完了，結果車頭的超音波感測器連續三次沒收到回波，小車連第一步都還沒踏出去就停了。
+
+後來我把起跑前要等的穩定讀值從 12 筆改成 3 筆。改完後還是遇過收不到回波的情況。等小車能正常起跑後，我先把停止距離設在 45 公分，跑了 5 輪，再縮到 25 公分，又跑了 5 輪。這 10 輪看起來都正常。不過我還沒拿尺量過，感測器讀到 25 公分時叫它停，等它真的停下來，車頭離障礙物還剩多少？
+
+[看 EXP019 的實機測試和除錯紀錄](experiments/v0.7.0/EXP019_standalone_walk/README.md)
+
 ## 目前遇到的問題
 
 最近測試時發現機械臂有時只有一軸會動，偶爾兩軸都沒反應，但過一陣子又恢復正常。超音波測距也會偶爾失敗。超音波已經確認是偶爾線路鬆脫。而馬達的部分我懷疑是手臂加快後，電池可能一時供不上電，但我現在只想把它做完，如果後續有問題再把速度調慢吧。
 
-接下來就要讓小車離開電腦也能自己走。v0.7.0 會先在電腦上確認，先把學到的步態轉成 ESP32 能用的格式後，測試小車在同一個姿態下還會不會選擇相同的動作。等馬達、測距和安全停止的問題查清楚後再上車測試。
+## 接下來想做什麼？
+
+一開始只是想嘗試小型且平價的強化學習實驗，畢竟玩強化學習真的貴爛，做著做著就快要封版了，接著開始認真考慮這個機器人的去留，放在書架積灰塵又挺可惜的。所以就想說乾脆把它做成一隻桌邊寵物吧。下一版（v0.8.0）想嘗試看看平常沒事的時候讓它睡覺，摸它一下再醒來，原本想做做成小萊徹但要設計外型所以又懶了。
 
 ## 實驗紀錄
 
@@ -125,9 +139,12 @@ EXP011 第 3 輪量到的終點落在 23 和 24 公分之間，所以平均也�
 | v0.4.0 | [EXP011 重建第 9,884 步的策略](experiments/v0.4.0/EXP011_recovered_policy/REPORT.md) | 完成 5 輪，每輪 100 步，前進約 23～24 公分 |
 | [v0.5.0](versions/v0.5.0/README.md) | [EXP012 換個地面還走得動嗎？](experiments/v0.5.0/EXP012_surface_generalization/REPORT.md) | 各跑完四輪，每 100 步墊子約 24～25 公分，磁磚 0 公分 |
 | v0.5.0 | [EXP013 拿掉腳掌的砂紙](experiments/v0.5.0/EXP013_without_sandpaper/REPORT.md) | 墊子四輪平均 22.25 公分，磁磚三輪有尺量，平均 14 公分 |
-| [v0.6.0 開發中](versions/v0.6.0/README.md) | [EXP014 走一步要等多久？](experiments/v0.6.0/EXP014_motion_timing/REPORT.md) | 原速三輪合計約 66 公分，平均每步 1.56 秒 |
+| [v0.6.0](versions/v0.6.0/README.md) | [EXP014 走一步要等多久？](experiments/v0.6.0/EXP014_motion_timing/REPORT.md) | 原速三輪合計約 66 公分，平均每步 1.56 秒 |
 | v0.6.0 | [EXP015 手臂動得快，小車就走得快嗎？](experiments/v0.6.0/EXP015_motion_speed/REPORT.md) | 回刷後四輪跑完的平均速度約 0.163 公分／秒，測距和單軸停動仍待排查 |
 | v0.6.0 | [EXP016 加快之後，每次都能走完嗎？](experiments/v0.6.0/EXP016_repeatability/REPORT.md) | 14 次有 6 次跑滿，5 筆尺量平均約 20.6 公分，穩定性仍待確認 |
+| [v0.7.0 開發中](versions/v0.7.0/README.md) | [EXP017 把學到的走法放進表格](experiments/v0.7.0/EXP017_policy_export/REPORT.md) | 把第 9,884 步的策略轉成 ESP32 能讀的格式 |
+| v0.7.0 | [EXP018 換成 ESP32，選的動作會一樣嗎？](experiments/v0.7.0/EXP018_policy_validation/REPORT.md) | 已在電腦上比對 25 種姿態的動作選擇 |
+| v0.7.0 | [EXP019 離開電腦後，小車能自己走和停嗎？](experiments/v0.7.0/EXP019_standalone_walk/README.md) | 45 公分和 25 公分兩種停止設定各試跑 5 輪 |
 
 [研究路線圖](docs/ROADMAP.md) · [開發紀錄](docs/DEVELOPMENT_LOG.md) · [版本紀錄](CHANGELOG.md)
 
@@ -146,11 +163,11 @@ python -B .\versions\v0.4.0\test_exp010.py -v
 
 ## 硬體
 
-目前由電腦負責學習和選動作，再透過 TCP 把指令送給小車。
+訓練時由電腦透過 TCP 把動作指令送給小車。到了 EXP019，換成 ESP32-S3 自己查表選動作。
 
 | 元件 | 用途 |
 | --- | --- |
-| ESP32-S3 | 接收電腦指令，控制機械臂並回傳測距結果 |
+| ESP32-S3 | 控制機械臂、讀取測距結果，獨立行走時也負責選動作 |
 | PCA9685 | 產生控制伺服馬達的 PWM 訊號 |
 | MG996R × 2 | 分別驅動機械臂的上軸和下軸 |
 | HC-SR04 | 用超音波量測小車到前方目標的距離 |
@@ -164,7 +181,7 @@ python -B .\versions\v0.4.0\test_exp010.py -v
 | :---: | :---: |
 | ![改裝前的小車與車尾機械臂](assets/hardware-before.jpg) | ![改裝後的小車與車尾機械臂](assets/hardware-after.jpg) |
 
-小車用 [ESP32-S3 V6 韌體](firmware/README.md) 接收電腦指令。Wi-Fi 設定只填在本機，接線方式見[詳細硬體紀錄](hardware/components.md)。
+早期實驗用 [ESP32-S3 V6 韌體](firmware/README.md) 接收電腦指令。Wi-Fi 設定只填在本機，接線方式見[詳細硬體紀錄](hardware/components.md)。
 左圖為EXP009前，右圖為EXP009，主要是換馬達以及更新下部支架，讓其比較穩固。
 
 ## 實機安全

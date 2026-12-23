@@ -19,6 +19,8 @@ inline Move selectMove(int u, int l, int index = 0) {
 
 enum Mode { Disarmed, Ready, Moving, Verify, Locked, OffFault };
 struct Guard {
+    explicit Guard(int threshold = 45) : stopCm(threshold) {}
+    int stopCm;
     Mode mode = Disarmed;
     double last = 0, low = 0, high = 0;
     uint32_t start = 0;
@@ -38,13 +40,13 @@ struct Guard {
     // 每筆回波在彙整前先檢查，不發出動作。
     void echo(uint32_t now, double cm) {
         tick(now);
-        if (cm > 0 && cm <= 45) stop();
+        if (cm > 0 && cm <= stopCm) stop();
     }
     // 只在動作完成且收到新讀值時允許下一步。
-    bool sample(uint32_t now, double cm, uint32_t age = 0) {
+    bool sample(uint32_t now, double cm, uint32_t age = 0, double maxCm = 250) {
         echo(now, cm);
         if (mode != Ready && mode != Moving && mode != Verify) return false;
-        bool valid = age < 200 && cm > 45 && cm <= 250;
+        bool valid = age < 200 && cm > stopCm && cm <= maxCm;
         bool closeToLast = last > 0 && cm >= last - 4 && cm <= last + 4;
         if (mode != Verify && (!valid || (last > 0 && !closeToLast))) {
             mode = Verify;
