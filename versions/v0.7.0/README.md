@@ -6,9 +6,9 @@
 
 1. [EXP017 轉換策略](../../experiments/v0.7.0/EXP017_policy_export/README.md)　把原本的 Q 表轉成 ESP32 能用的資料。
 2. [EXP018 離線比對](../../experiments/v0.7.0/EXP018_policy_validation/README.md)　核對每個姿態會選的動作，重播測距異常，確認何時停止。
-3. [EXP019 獨立行走](../../experiments/v0.7.0/EXP019_standalone_walk/README.md)　45 公分版和 25 公分版各跑了 5 輪。
+3. [EXP019 獨立行走](../../experiments/v0.7.0/EXP019_standalone_walk/README.md)　45 公分版跑了 5 輪，25 公分版跑了 10 輪。
 
-[EXP017 已完成離線轉換](../../experiments/v0.7.0/EXP017_policy_export/REPORT.md)。[EXP018 離線比對通過](../../experiments/v0.7.0/EXP018_policy_validation/REPORT.md)。EXP019-A 已在板上驗證動態測距。EXP019-B 已完成兩組實機測試，現場各 5 輪都沒看到異常。
+[EXP017 已完成離線轉換](../../experiments/v0.7.0/EXP017_policy_export/REPORT.md)。[EXP018 離線比對通過](../../experiments/v0.7.0/EXP018_policy_validation/REPORT.md)。EXP019-A 已在板上驗證動態測距。EXP019-B 前 10 輪運作正常。後來我用 25 公分的設定再跑 5 輪，停穩後離障礙物都約 22 公分。
 
 ## 前面還很遠，為什麼要停？
 
