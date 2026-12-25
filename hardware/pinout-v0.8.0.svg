@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 604" width="940" height="604" role="img" aria-labelledby="t">
+<title id="t">TinyGait EXP022 接線對照</title>
+<rect width="940" height="604" rx="18" fill="#f2f6f8"/>
+<g font-family="Microsoft JhengHei,Noto Sans TC,sans-serif" fill="#16364b" font-size="20">
+<text x="34" y="48" font-size="27" font-weight="bold">TinyGait　接線對照</text>
+<text x="904" y="46" text-anchor="end">v0.8.0　／　EXP022</text>
+<rect x="32" y="78" width="252" height="336" rx="14" fill="#16364b"/>
+<text x="158" y="116" text-anchor="middle" fill="white" font-weight="bold">ESP32-S3</text>
+<text x="158" y="155" text-anchor="middle" fill="white">GPIO4</text><path d="M284 148h274" stroke="#08685d" stroke-width="2"/><rect x="350" y="131" width="142" height="33" rx="7" fill="#08685d"/><text x="421" y="155" fill="white" text-anchor="middle">觸控輸入</text><text x="570" y="155" fill="#08685d">觸控模組　SIG / OUT</text>
+<text x="158" y="199" text-anchor="middle" fill="white">GPIO5</text><path d="M284 192h274" stroke="#08685d" stroke-width="2"/><rect x="350" y="175" width="142" height="33" rx="7" fill="#08685d"/><text x="421" y="199" fill="white" text-anchor="middle">串聯 330 Ω</text><text x="570" y="199" fill="#08685d">紅燈正極　／　負極接 GND</text>
+<text x="158" y="243" text-anchor="middle" fill="white">GPIO8</text><path d="M284 236h274" stroke="#305a99" stroke-width="2"/><rect x="350" y="219" width="142" height="33" rx="7" fill="#305a99"/><text x="421" y="243" fill="white" text-anchor="middle">資料</text><text x="570" y="243" fill="#305a99">PCA9685　SDA</text>
+<text x="158" y="287" text-anchor="middle" fill="white">GPIO9</text><path d="M284 280h274" stroke="#305a99" stroke-width="2"/><rect x="350" y="263" width="142" height="33" rx="7" fill="#305a99"/><text x="421" y="287" fill="white" text-anchor="middle">時鐘</text><text x="570" y="287" fill="#305a99">PCA9685　SCL</text>
+<text x="158" y="331" text-anchor="middle" fill="white">GPIO10</text><path d="M284 324h274" stroke="#704691" stroke-width="2"/><rect x="350" y="307" width="142" height="33" rx="7" fill="#704691"/><text x="421" y="331" fill="white" text-anchor="middle">觸發</text><text x="570" y="331" fill="#704691">HC-SR04　TRIG</text>
+<text x="158" y="375" text-anchor="middle" fill="white">GPIO11</text><path d="M284 368h274" stroke="#704691" stroke-width="2"/><rect x="350" y="351" width="142" height="33" rx="7" fill="#704691"/><text x="421" y="375" fill="white" text-anchor="middle">3.3 V 邏輯</text><text x="570" y="375" fill="#704691">HC-SR04　ECHO</text>
+<text x="34" y="462" font-size="18">控制電源　行動電源 → USB → ESP32-S3　／　3.3 V → 觸控、PCA9685 VCC、測距模組¹</text>
+<text x="34" y="510" font-size="18">馬達電源　4 顆 AA 串聯 → PCA9685 V+　／　CH0 上軸、CH1 下軸　／　各路 GND 共地</text>
+<text x="34" y="558" font-size="18">¹ 這台車的測距供電紀錄。標準 HC-SR04 額定 5 V，5 V 回波不可直接接 GPIO11。</text>
+</g></svg>

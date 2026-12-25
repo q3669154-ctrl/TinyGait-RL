@@ -19,8 +19,11 @@ inline Move selectMove(int u, int l, int index = 0) {
 
 enum Mode { Disarmed, Ready, Moving, Verify, Locked, OffFault };
 struct Guard {
-    explicit Guard(int threshold = 45) : stopCm(threshold) {}
+    explicit Guard(int threshold = 45, uint32_t verifyMs = 500, int retryLimit = 3)
+        : stopCm(threshold), verifyTimeout(verifyMs), maxRetries(retryLimit) {}
     int stopCm;
+    uint32_t verifyTimeout;
+    int maxRetries;
     Mode mode = Disarmed;
     double last = 0, low = 0, high = 0;
     uint32_t start = 0;
@@ -33,7 +36,7 @@ struct Guard {
         if (mode != OffFault) mode = confirmed ? Locked : OffFault;
     }
     void tick(uint32_t now) {
-        if ((mode == Verify && now - start >= 500) ||
+        if ((mode == Verify && now - start >= verifyTimeout) ||
             ((mode == Moving || mode == Ready) && now - start >= 2000))
             stop();
     }
@@ -70,7 +73,7 @@ struct Guard {
             }
             last = valid ? cm : 0;
             if (stable < 3) {
-                if (retries >= 3) stop();
+                if (maxRetries > 0 && retries >= maxRetries) stop();
                 return false;
             }
         }

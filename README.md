@@ -4,7 +4,7 @@
 ![ESP32-S3](https://img.shields.io/badge/ESP32-S3-E7352C?logo=espressif&logoColor=white)
 ![AI Assisted by OpenAI Codex](https://img.shields.io/badge/AI_Assisted-OpenAI_Codex-10A37F)
 ![RL Q-Learning](https://img.shields.io/badge/RL-Q--Learning-orange)
-![目前進度 v0.7.0](https://img.shields.io/badge/Development-v0.7.0-blue)
+![目前進度 v0.8.0](https://img.shields.io/badge/Development-v0.8.0-blue)
 
 **如何讓機器人自己找到前進的辦法**
 
@@ -16,7 +16,7 @@
 到了 EXP009，小車進入第二階段。前幾次訓練的效果不太理想，我懷疑是 SG90 的推力不夠，就把兩顆馬達換成 MG996R，順便拿之前剩下的 MG996 支架來當下半截機械臂。
 如果能早點發現推力不足的話，整個實驗其實可以更快完成，但就先這樣吧哈哈哈，還好有發現啦。
 
-到了 EXP019把訓練時學到的走法放進 ESP32-S3。之前每動一下都是透過電腦決定好要動哪一軸。之後只要接上行動電源和馬達電池，按住 BOOT 約3秒再放開它就能自己決定下一步怎麼動了。
+到了 EXP019把訓練時學到的走法放進 ESP32-S3。之前每動一下都是透過電腦決定好要動哪一軸。當時要按住 BOOT 約 3 秒再放開，小車就能自己決定下一步怎麼動了。到了 v0.8.0，我在車上加了一塊觸控板，現在摸一下就能叫醒它。
 
 這個專案是我和 AI 一起完成的。
 目前程式方面是使用Codex進行Vibe Coding還有提供實驗建議以及數據整理跟分析，硬體組裝、機構改裝、實機測試和實驗方向則由我負責。
@@ -119,9 +119,17 @@ EXP011 第 3 輪量到的終點落在 23 和 24 公分之間，所以平均也�
 
 最近測試時發現機械臂有時只有一軸會動，偶爾兩軸都沒反應，但過一陣子又恢復正常。超音波測距也會偶爾失敗。超音波已經確認是偶爾線路鬆脫。而馬達的部分我懷疑是手臂加快後，電池可能一時供不上電，但我現在只想把它做完，如果後續有問題再把速度調慢吧。
 
+## 摸一下就醒，摸兩下就睡
+
+一開始只是想嘗試小型且平價的強化學習實驗，畢竟玩強化學習真的貴爛，做著做著就快要封版了，接著開始認真考慮這個機器人的去留，放在書架積灰塵又挺可惜的。所以就想說乾脆把它做成一隻桌邊寵物吧。原本想做成小萊徹但要設計外型所以又懶了。
+
+一開始拿一顆紅色 LED 來試，摸一下燈亮，連摸兩下燈滅。等手感差不多了，才讓 ESP32-S3 真的進入休眠狀態，再把之前學會的走法接回來。
+
+現在摸一下會倒數 3 秒，確認前方距離夠了就開始走。連摸兩下就會進入休眠，連摸三下則會重新開機並進入休眠，摸一下會繼續走。
+
 ## 接下來的規劃
 
-一開始只是想嘗試小型且平價的強化學習實驗，畢竟玩強化學習真的貴爛，做著做著就快要封版了，接著開始認真考慮這個機器人的去留，放在書架積灰塵又挺可惜的。所以就想說乾脆把它做成一隻桌邊寵物吧。下一版（v0.8.0）想嘗試看看平常沒事的時候讓它睡覺，摸它一下再醒來，原本想做做成小萊徹但要設計外型所以又懶了。
+目前 v0.8.0 地預計規畫已完成。下一版（v0.9.0）想嘗試看看還能加些什麼反應讓它更像一隻桌邊寵物。
 
 ## 實驗紀錄
 
@@ -144,9 +152,12 @@ EXP011 第 3 輪量到的終點落在 23 和 24 公分之間，所以平均也�
 | [v0.6.0](versions/v0.6.0/README.md) | [EXP014 走一步要等多久？](experiments/v0.6.0/EXP014_motion_timing/REPORT.md) | 原速三輪合計約 66 公分，平均每步 1.56 秒 |
 | v0.6.0 | [EXP015 手臂動得快，小車就走得快嗎？](experiments/v0.6.0/EXP015_motion_speed/REPORT.md) | 回刷後四輪跑完的平均速度約 0.163 公分／秒，測距和單軸停動仍待排查 |
 | v0.6.0 | [EXP016 加快之後，每次都能走完嗎？](experiments/v0.6.0/EXP016_repeatability/REPORT.md) | 14 次有 6 次跑滿，5 筆尺量平均約 20.6 公分，穩定性仍待確認 |
-| [v0.7.0 開發中](versions/v0.7.0/README.md) | [EXP017 把學到的走法放進表格](experiments/v0.7.0/EXP017_policy_export/REPORT.md) | 把第 9,884 步的策略轉成 ESP32 能讀的格式 |
+| [v0.7.0](versions/v0.7.0/README.md) | [EXP017 把學到的走法放進表格](experiments/v0.7.0/EXP017_policy_export/REPORT.md) | 把第 9,884 步的策略轉成 ESP32 能讀的格式 |
 | v0.7.0 | [EXP018 換成 ESP32，選的動作會一樣嗎？](experiments/v0.7.0/EXP018_policy_validation/REPORT.md) | 已在電腦上比對 25 種姿態的動作選擇 |
 | v0.7.0 | [EXP019 離開電腦後，小車能自己走和停嗎？](experiments/v0.7.0/EXP019_standalone_walk/README.md) | 45 公分版跑了 5 輪，25 公分版跑了 10 輪，最後 5 輪都停在約 22 公分處 |
+| [v0.8.0 開發中](versions/v0.8.0/README.md) | [EXP020 先用紅燈試試手感](experiments/v0.8.0/EXP020_touch/README.md) | 單摸亮燈、雙擊熄燈，放手後能再摸醒 |
+| v0.8.0 | [EXP021 讓 ESP32-S3 真的睡著](experiments/v0.8.0/EXP021_sleep/README.md) | 板上確認兩次觸控喚醒，中間雙擊休眠 |
+| v0.8.0 | [EXP022 摸醒小車，讓它自己走](experiments/v0.8.0/EXP022_touch_walk/REPORT.md) | 一般模式跑了 10 輪，100 毫秒版再試 5 輪，150 毫秒版試跑 5 輪正常 |
 
 [研究路線圖](docs/ROADMAP.md) · [開發紀錄](docs/DEVELOPMENT_LOG.md) · [版本紀錄](CHANGELOG.md)
 
@@ -174,7 +185,10 @@ python -B .\versions\v0.4.0\test_exp010.py -v
 | MG996R × 2 | 分別驅動機械臂的上軸和下軸 |
 | HC-SR04 | 用超音波量測小車到前方目標的距離 |
 | Arduino智能小車套件 | 裝載機械臂和電子元件 |
-| 行動電源 | 替ESP32-S3供電 |
+| 行動電源 | 透過 USB 替 ESP32-S3 供電 |
+| 4 顆 AA 鹼性電池及電池盒 | 獨立供應兩顆伺服馬達 |
+| 電容式觸控模組 | 單摸喚醒、雙擊休眠、三擊重啟 |
+| 5 mm 紅色 LED 和 330 Ω 電阻 | 顯示喚醒與鎖定狀態，電阻串聯限流 |
 | 冰棒棍 × 2 | 組合成機械臂，EXP009把下臂替換成MG996R支架 |
 
 早期實驗使用兩顆 SG90，從 EXP009 開始換成 MG996R。
@@ -183,7 +197,7 @@ python -B .\versions\v0.4.0\test_exp010.py -v
 | :---: | :---: |
 | ![改裝前的小車與車尾機械臂](assets/hardware-before.jpg) | ![改裝後的小車與車尾機械臂](assets/hardware-after.jpg) |
 
-早期實驗用 [ESP32-S3 V6 韌體](firmware/README.md) 接收電腦指令。Wi-Fi 設定只填在本機，接線方式見[詳細硬體紀錄](hardware/components.md)。
+早期實驗用 [ESP32-S3 V6 韌體](firmware/README.md) 接收電腦指令。Wi-Fi 設定只填在本機，目前的觸控、指示燈和馬達接法見[硬體清單與接線](hardware/components.md)。[EXP022 報告](experiments/v0.8.0/EXP022_touch_walk/REPORT.md)也補上了調整測距後的 5 輪試跑。
 左圖為EXP009前，右圖為EXP009，主要是換馬達以及更新下部支架，讓其比較穩固。
 
 ## 實機安全
