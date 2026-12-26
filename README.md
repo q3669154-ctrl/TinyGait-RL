@@ -4,11 +4,22 @@
 ![ESP32-S3](https://img.shields.io/badge/ESP32-S3-E7352C?logo=espressif&logoColor=white)
 ![AI Assisted by OpenAI Codex](https://img.shields.io/badge/AI_Assisted-OpenAI_Codex-10A37F)
 ![RL Q-Learning](https://img.shields.io/badge/RL-Q--Learning-orange)
-![目前進度 v0.8.0](https://img.shields.io/badge/Development-v0.8.0-blue)
+![目前進度 v0.9.0](https://img.shields.io/badge/Development-v0.9.0-blue)
 
 **如何讓機器人自己找到前進的辦法**
 
-起因是看了https://www.instructables.com/Q-Learning-machine-Learning-Crawler/
+原本只是想讓小車自己學會往前走，後來想說既然機械臂剛好裝在後面不如讓它兼差當尾巴。現在摸頭它會模擬揮手(搖尾巴?)的互動。
+
+| TinyGait 最終實體照 | 模擬摸頭，搖尾巴等互動 | 最終實機測試 |
+| :---: | :---: | :---: |
+| [![車頭的超音波感測器和觸控板](assets/pet-v09-thumb.jpg)](assets/pet-v09.jpg) | [![從上方看車尾的機械臂擺動](assets/pet-interaction.gif)](assets/pet-interaction.mp4) | [![小車在瑜珈墊上往前走](assets/pet-walk.gif)](assets/pet-walk.mp4) |
+| [放大看照片](assets/pet-v09.jpg) | [完整影片 · 約 14 秒](assets/pet-interaction.mp4) | [完整影片 · 約 11 秒](assets/pet-walk.mp4) |
+
+兩段影片都保留原速，已移除聲音。點開動圖就能看完整的直式畫面。
+
+## 一開始怎麼做的
+
+起因是看了 [Q-Learning Machine Learning Crawler](https://www.instructables.com/Q-Learning-machine-Learning-Crawler/)。
 看完後想要嘗試做做看這種小型的RL實驗，但與範例不同的是我把機械臂放到後方，讓他在後方用「推」的讓小車前進。
 
 第一階段使用兩顆伺服馬達和冰棒棍做了一支能上下、前後擺動的小機械臂，裝在小車上。在訓練前先設定好每次能動哪一軸、往哪個方向動、動多少，再讓小車自己試著把這些動作串起來。這就是 TinyGait。
@@ -123,13 +134,23 @@ EXP011 第 3 輪量到的終點落在 23 和 24 公分之間，所以平均也�
 
 一開始只是想嘗試小型且平價的強化學習實驗，畢竟玩強化學習真的貴爛，做著做著就快要封版了，接著開始認真考慮這個機器人的去留，放在書架積灰塵又挺可惜的。所以就想說乾脆把它做成一隻桌邊寵物吧。原本想做成小萊徹但要設計外型所以又懶了。
 
-一開始拿一顆紅色 LED 來試，摸一下燈亮，連摸兩下燈滅。等手感差不多了，才讓 ESP32-S3 真的進入休眠狀態，再把之前學會的走法接回來。
+一開始拿一顆紅色 LED 來試，摸一下燈亮模擬喚醒，連摸兩下燈滅模擬休眠。等手感差不多了才讓 ESP32-S3 真的進入休眠狀態，再把之前學會的走法接回來。
 
-現在摸一下會倒數 3 秒，確認前方距離夠了就開始走。連摸兩下就會進入休眠，連摸三下則會重新開機並進入休眠，摸一下會繼續走。
+到了 v0.9.0，我把叫醒它跟叫它走分開了。不然怕有時候狀態會誤觸。
+
+
+| 怎麼摸 | 小車的反應 |
+| --- | --- |
+| 再輕點一下 | 倒數 3 秒，確認前方測距穩定、距離足夠就出發 |
+| 摸住約一秒再放開 | 紅燈快閃三下，放手後等一秒，測距通過就抬起揮手或尾巴搖兩下 |
+| 快速摸兩下 | 停止並休眠，走到一半也可以用 |
+| 快速摸三下 | 重新開機後回到休眠 |
+
+放著不理它，待機約 30 秒後它就會自己進入休眠。往前走用的是之前訓練出來的步態，搖尾巴則是另外寫在程式裡的動作。
 
 ## 接下來的規劃
 
-目前 v0.8.0 地預計規畫已完成。下一版（v0.9.0）想嘗試看看還能加些什麼反應讓它更像一隻桌邊寵物。
+下一步想把它帶離電腦玩個 30～60 分鐘，看看反覆叫醒、摸頭、走路、休眠會不會出問題，順便量一下現在走得多遠。
 
 ## 實驗紀錄
 
@@ -149,15 +170,18 @@ EXP011 第 3 輪量到的終點落在 23 和 24 公分之間，所以平均也�
 | v0.4.0 | [EXP011 重建第 9,884 步的策略](experiments/v0.4.0/EXP011_recovered_policy/REPORT.md) | 完成 5 輪，每輪 100 步，前進約 23～24 公分 |
 | [v0.5.0](versions/v0.5.0/README.md) | [EXP012 換個地面還走得動嗎？](experiments/v0.5.0/EXP012_surface_generalization/REPORT.md) | 各跑完四輪，每 100 步墊子約 24～25 公分，磁磚 0 公分 |
 | v0.5.0 | [EXP013 拿掉腳掌的砂紙](experiments/v0.5.0/EXP013_without_sandpaper/REPORT.md) | 墊子四輪平均 22.25 公分，磁磚三輪有尺量，平均 14 公分 |
-| [v0.6.0](versions/v0.6.0/README.md) | [EXP014 走一步要等多久？](experiments/v0.6.0/EXP014_motion_timing/REPORT.md) | 原速三輪合計約 66 公分，平均每步 1.56 秒 |
-| v0.6.0 | [EXP015 手臂動得快，小車就走得快嗎？](experiments/v0.6.0/EXP015_motion_speed/REPORT.md) | 回刷後四輪跑完的平均速度約 0.163 公分／秒，測距和單軸停動仍待排查 |
-| v0.6.0 | [EXP016 加快之後，每次都能走完嗎？](experiments/v0.6.0/EXP016_repeatability/REPORT.md) | 14 次有 6 次跑滿，5 筆尺量平均約 20.6 公分，穩定性仍待確認 |
-| [v0.7.0](versions/v0.7.0/README.md) | [EXP017 把學到的走法放進表格](experiments/v0.7.0/EXP017_policy_export/REPORT.md) | 把第 9,884 步的策略轉成 ESP32 能讀的格式 |
+| [v0.6.0](versions/v0.6.0/README.md) | [EXP014 步速時長測試](experiments/v0.6.0/EXP014_motion_timing/REPORT.md) | 原速三輪合計約 66 公分，平均每步 1.56 秒 |
+| v0.6.0 | [EXP015 手臂加速，小車就走得快嗎？](experiments/v0.6.0/EXP015_motion_speed/REPORT.md) | 回刷後四輪跑完的平均速度約 0.163 公分／秒，測距和單軸停動仍待排查 |
+| v0.6.0 | [EXP016 加速測試](experiments/v0.6.0/EXP016_repeatability/REPORT.md) | 14 次有 6 次跑滿，5 筆尺量平均約 20.6 公分，穩定性仍待確認 |
+| [v0.7.0](versions/v0.7.0/README.md) | [EXP017 把學到的步態放進表格](experiments/v0.7.0/EXP017_policy_export/REPORT.md) | 把第 9,884 步的策略轉成 ESP32 能讀的格式 |
 | v0.7.0 | [EXP018 換成 ESP32，選的動作會一樣嗎？](experiments/v0.7.0/EXP018_policy_validation/REPORT.md) | 已在電腦上比對 25 種姿態的動作選擇 |
-| v0.7.0 | [EXP019 離開電腦後，小車能自己走和停嗎？](experiments/v0.7.0/EXP019_standalone_walk/README.md) | 45 公分版跑了 5 輪，25 公分版跑了 10 輪，最後 5 輪都停在約 22 公分處 |
-| [v0.8.0 開發中](versions/v0.8.0/README.md) | [EXP020 先用紅燈試試手感](experiments/v0.8.0/EXP020_touch/README.md) | 單摸亮燈、雙擊熄燈，放手後能再摸醒 |
-| v0.8.0 | [EXP021 讓 ESP32-S3 真的睡著](experiments/v0.8.0/EXP021_sleep/README.md) | 板上確認兩次觸控喚醒，中間雙擊休眠 |
-| v0.8.0 | [EXP022 摸醒小車，讓它自己走](experiments/v0.8.0/EXP022_touch_walk/REPORT.md) | 一般模式跑了 10 輪，100 毫秒版再試 5 輪，150 毫秒版試跑 5 輪正常 |
+| v0.7.0 | [EXP019 離線測試(離開電腦)](experiments/v0.7.0/EXP019_standalone_walk/README.md) | 45 公分版跑了 5 輪，25 公分版跑了 10 輪，最後 5 輪都停在約 22 公分處 |
+| [v0.8.0](versions/v0.8.0/README.md) | [EXP020 LED紅燈測試](experiments/v0.8.0/EXP020_touch/README.md) | 單摸亮燈、雙擊熄燈，放手後能再摸醒 |
+| v0.8.0 | [EXP021 讓 ESP32-S3 進入休眠狀態](experiments/v0.8.0/EXP021_sleep/README.md) | 板上確認兩次觸控喚醒，中間雙擊休眠 |
+| v0.8.0 | [EXP022 加入喚醒模式](experiments/v0.8.0/EXP022_touch_walk/REPORT.md) | 一般模式跑了 10 輪，100 毫秒版再試 5 輪，150 毫秒版試跑 5 輪正常 |
+| [v0.9.0](versions/v0.9.0/README.md) | [EXP023 燈號加入類似打招呼的狀態](experiments/v0.9.0/EXP023_pet_behavior/REPORT.md) | 喚醒後留在原地，再輕點才走 |
+| v0.9.0 | [EXP024 模擬摸頭互動](experiments/v0.9.0/EXP024_petting/REPORT.md) | 長摸會閃燈，放手後不會誤出發 |
+| v0.9.0 | [EXP025 模擬揮手(或搖尾巴?)的動作](experiments/v0.9.0/EXP025_wave/REPORT.md) | 先試上軸，再讓兩軸配合，最後保留 EXP025C |
 
 [研究路線圖](docs/ROADMAP.md) · [開發紀錄](docs/DEVELOPMENT_LOG.md) · [版本紀錄](CHANGELOG.md)
 
