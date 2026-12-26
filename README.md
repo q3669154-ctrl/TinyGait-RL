@@ -1,5 +1,7 @@
 # TinyGait
 
+![TinyGait 封面插畫，戴著黃色安全帽的小機器人坐在挖土機駕駛座上看圖紙](assets/cover.jpg)
+
 ![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
 ![ESP32-S3](https://img.shields.io/badge/ESP32-S3-E7352C?logo=espressif&logoColor=white)
 ![AI Assisted by OpenAI Codex](https://img.shields.io/badge/AI_Assisted-OpenAI_Codex-10A37F)
