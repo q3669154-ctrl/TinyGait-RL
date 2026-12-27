@@ -6,7 +6,7 @@
 ![ESP32-S3](https://img.shields.io/badge/ESP32-S3-E7352C?logo=espressif&logoColor=white)
 ![AI Assisted by OpenAI Codex](https://img.shields.io/badge/AI_Assisted-OpenAI_Codex-10A37F)
 ![RL Q-Learning](https://img.shields.io/badge/RL-Q--Learning-orange)
-![目前進度 v0.9.0](https://img.shields.io/badge/Development-v0.9.0-blue)
+![正式版 v1.0.0](https://img.shields.io/badge/Release-v1.0.0-blue)
 
 **如何讓機器人自己找到前進的辦法**
 
@@ -19,7 +19,7 @@
 
 兩段影片都保留原速，已移除聲音。點開動圖就能看完整的直式畫面。
 
-## 一開始怎麼做的
+## 實驗動機
 
 起因是看了 [Q-Learning Machine Learning Crawler](https://www.instructables.com/Q-Learning-machine-Learning-Crawler/)。
 看完後想要嘗試做做看這種小型的RL實驗，但與範例不同的是我把機械臂放到後方，讓他在後方用「推」的讓小車前進。
@@ -150,9 +150,11 @@ EXP011 第 3 輪量到的終點落在 23 和 24 公分之間，所以平均也�
 
 放著不理它，待機約 30 秒後它就會自己進入休眠。往前走用的是之前訓練出來的步態，搖尾巴則是另外寫在程式裡的動作。
 
-## 接下來的規劃
+## 帶出去散步測試看看
 
-下一步想把它帶離電腦玩個 30～60 分鐘，看看反覆叫醒、摸頭、走路、休眠會不會出問題，順便量一下現在走得多遠。
+在原本的場地，平均一分鐘還能往前走約 17.8 公分。後來真的把它帶出門，泥地跟木椅各試了五輪，每輪一分鐘。機械臂很努力地在推結果都在打滑，十輪的淨位移通通是 0 公分。
+
+[看 EXP028 的兩段實測影片和紀錄](experiments/v1.0.0/EXP028_outdoor/REPORT.md)
 
 ## 實驗紀錄
 
@@ -184,6 +186,9 @@ EXP011 第 3 輪量到的終點落在 23 和 24 公分之間，所以平均也�
 | [v0.9.0](versions/v0.9.0/README.md) | [EXP023 燈號加入類似打招呼的狀態](experiments/v0.9.0/EXP023_pet_behavior/REPORT.md) | 喚醒後留在原地，再輕點才走 |
 | v0.9.0 | [EXP024 模擬摸頭互動](experiments/v0.9.0/EXP024_petting/REPORT.md) | 長摸會閃燈，放手後不會誤出發 |
 | v0.9.0 | [EXP025 模擬揮手(或搖尾巴?)的動作](experiments/v0.9.0/EXP025_wave/REPORT.md) | 先試上軸，再讓兩軸配合，最後保留 EXP025C |
+| [v1.0.0](experiments/v1.0.0/README.md) | [EXP026 拔掉電腦的 USB，還能正常互動嗎？](experiments/v1.0.0/EXP026_interaction_stability/REPORT.md) | 使用獨立電源，5 輪互動都正常 |
+| v1.0.0 | [EXP027 一分鐘能走多遠？](experiments/v1.0.0/EXP027_walk/REPORT.md) | 沿用 EXP026 的 5 輪紀錄，每輪 60 秒，平均前進約 17.8 公分 |
+| v1.0.0 | [EXP028 帶到戶外還走得動嗎？](experiments/v1.0.0/EXP028_outdoor/REPORT.md) | 泥地和木椅各試了 5 輪，兩邊都會打滑，10 輪淨位移都是 0 公分 |
 
 [研究路線圖](docs/ROADMAP.md) · [開發紀錄](docs/DEVELOPMENT_LOG.md) · [版本紀錄](CHANGELOG.md)
 
